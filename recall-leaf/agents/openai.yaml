@@ -1,0 +1,8 @@
+interface:
+  display_name: "BeBayKa"
+  short_description: "将各科简答题做成带图解、原文多空选词和打字默写的离线网页"
+  icon_large: "./assets/leaf.svg"
+  brand_color: "#135749"
+  default_prompt: "用 $recall-leaf 把我发的材料做成一个包含图解、选词填空和打字默写的离线网页。提供的答案逐字保留，只有题目就精简到覆盖各要点，多科合订。"
+policy:
+  allow_implicit_invocation: true

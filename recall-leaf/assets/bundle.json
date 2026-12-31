@@ -1,0 +1,25 @@
+{
+  "css": [
+    "styles/base.css",
+    "styles/shell.css",
+    "styles/explain.css",
+    "styles/practice.css",
+    "styles/typing.css",
+    "styles/dialog.css",
+    "styles/responsive.css"
+  ],
+  "js": [
+    "js/icons.js",
+    "js/elements.js",
+    "js/session.js",
+    "js/common.js",
+    "js/navigation.js",
+    "js/explain.js",
+    "js/choice-engine.js",
+    "js/cloze.js",
+    "js/text-engine.js",
+    "js/typing.js",
+    "js/dialogs.js",
+    "js/controller.js"
+  ]
+}

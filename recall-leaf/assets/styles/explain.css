@@ -1,0 +1,48 @@
+.scene {font-size:18px;line-height:1.7;margin:0 0 18px;letter-spacing:.01em}
+.figures {display:grid;gap:22px 20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.figures.three {grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 15px}
+.picture {position:relative;width:100%;aspect-ratio:2.12;overflow:hidden;border:1px solid #122e2610;border-radius:10px;background:#eeeee9;display:block}
+.pair .picture {aspect-ratio:1.55}
+.three .picture {aspect-ratio:1.25}
+.picture>svg {display:block;position:absolute;inset:0;background:#fff}
+.picture img {display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.picture.fit img {object-fit:contain;background:white}
+.picture .zoom {position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:white;background:#142c289e}
+.figures figcaption {margin-top:11px}
+.label {gap:8px;font:700 20px/1.45 var(--serif);color:#192d26}
+.label b {font:500 13px/1.1 var(--sans);letter-spacing:.04em;color:var(--teal);font-variant-numeric:tabular-nums;border-right:1px solid #b3c3b7;padding-right:7px;flex:none}
+.figures p,.note,.tip,.support {font-size:15px;line-height:1.75;color:var(--sub)}
+.figures p {margin-top:4px}
+.note {margin-top:22px;padding:15px 0 0;border-top:1px solid var(--rule);display:flex;gap:10px}
+.note svg {margin-top:3px;flex:none;color:var(--teal)}
+.figures.solo {grid-template-columns:1fr}
+.solo figure {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:center}
+.solo .picture {aspect-ratio:.82}
+.figures .textonly {border-left:2px solid #8baa92;padding-left:14px;align-self:stretch}
+.textonly figcaption {margin-top:0}
+.leaf {position:relative;padding:27px 28px 24px;border:1px solid #cfdcd0;background:#eef3eb;border-radius:16px}
+.eyebrow,.subtle {color:var(--teal);font-size:14px;gap:7px;font-weight:550}
+.eyebrow span {color:var(--muted);font-size:13px;font-weight:400}
+.bar,.pager,.tools,.status,.action,footer,dialog header,.directory-btn {justify-content:space-between;gap:12px}
+.icon-btn {width:44px;min-height:44px;color:var(--teal);margin:-9px -9px -9px 0;flex:none}
+.copy {font:700 clamp(21px,2vw,24px)/1.85 var(--serif);white-space:pre-wrap;margin:18px 0 24px;letter-spacing:.02em}
+.unit {display:inline-block;max-width:100%;vertical-align:baseline}
+.blanked .unit {font-size:.77em;display:inline-flex;align-items:center;white-space:normal;vertical-align:middle;max-width:100%;line-height:1.7;margin:5px 0}
+.blanked .prefix {display:inline-block}
+.blanked .slot {max-width:none;flex:0 1 auto}
+.cue,.figures p,.scene {text-wrap:pretty}
+.copy {text-wrap:balance}
+.corrective mark {display:inline-block;line-height:1.55;max-width:100%}
+.prefix {font-weight:400;color:var(--sub)}
+.memory {border-top:1px solid #cbd8cc;padding-top:20px}
+.memory .eyebrow {color:#92532c}
+.memory p {font:700 20px/1.75 var(--serif);margin-top:8px}
+.primary,.secondary {min-height:46px;padding:0 21px;font-size:15px;font-weight:550;gap:10px;border:1px solid transparent}
+.primary {border-color:var(--teal)}
+.secondary {border-color:#c3cfc3;color:var(--teal);background:transparent}
+.leaf>.primary {margin-top:26px;width:100%}
+.reveal {width:100%;min-height:96px;border:1px dashed #92aa98;color:var(--teal);background:#ffffff52;margin:20px 0}
+footer {border-top:1px solid #cdd3ca;margin:30px 0 20px;padding-top:9px;color:var(--muted)}
+footer small {font-size:12px;line-height:1.6}
+footer button {flex:none}
+footer .subtle {font-size:13px;font-weight:400}

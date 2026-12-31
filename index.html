@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#faf9f5">
+  <title>BeBayKa</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23135649'/%3E%3Cpath d='M8 13Q18 14 19 29Q9 29 8 13M32 7Q31 27 21 29Q19 14 32 7' fill='%23fff5d9'/%3E%3C/svg%3E">
+  <style>
+/* styles/base.css */
+:root {
+  color-scheme:light;
+  --page:#faf9f5; --ink:#202e2b; --sub:#53605c; --muted:#626d67; --rule:#d9dcd3;
+  --teal:#135749; --dark:#0c4439; --tint:#e4f0e7; --rust:#a44325; --warning:#fbece5;
+  --serif:Georgia,"Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong","SimSun",serif;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-family:var(--sans);background:var(--page);color:var(--ink);font-size:16px;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p,figure,blockquote,ul,ol {margin:0}
+body {padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+p,span,li,h1,h2,h3,strong,small,button,textarea,figcaption {overflow-wrap:anywhere}
+a {color:var(--teal);text-underline-offset:4px}
+button,textarea,select {color:inherit;font:inherit}
+button {display:inline-flex;justify-content:center;align-items:center;gap:8px;background:none;cursor:pointer;border:none;padding:0;border-radius:9px;min-height:44px;touch-action:manipulation;transition:background .15s, color .15s, border-color .15s}
+button:disabled {cursor:default;opacity:.35}
+button svg {flex:none}
+button:focus-visible,textarea:focus-visible,a:focus-visible,select:focus-visible {outline:3px solid #c58445;outline-offset:3px}
+h1:focus {outline:none}
+[hidden] {display:none!important}
+.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* styles/shell.css */
+.wrap {width:min(1120px,90%);margin:auto}
+.mast-in,.brand,.nav,.line,.intro,#switch,.spread,.bar,.eyebrow,.pager,.tools,.status,.action,footer,dialog header,.directory-btn,.buttons,.label {display:flex;align-items:center}
+.mast-in {min-height:84px;border-bottom:1px solid #bcc6bb;gap:18px}
+.brand {gap:9px;flex:none;color:var(--teal)}
+.brand strong {font:700 24px/1.2 var(--serif);letter-spacing:.04em}
+#subject {font-size:15px;font-weight:500;line-height:1.4;color:var(--sub);border-left:1px solid #c7cec4;padding-left:18px}
+.nav {margin-left:auto;gap:6px;flex:none}
+.nav button,dialog header button {width:44px}
+.nav button[data-do=directory] {width:auto;padding:0 13px;background:#f3f3ec;border:1px solid var(--rule);font:600 15px var(--sans);font-variant-numeric:tabular-nums;gap:9px}
+.nav .total {font-weight:400;color:var(--muted)}
+.intro {justify-content:space-between;gap:24px;margin:36px 0 28px}
+.line {gap:16px;align-items:baseline}
+#number {font:italic 500 36px/1.25 Georgia,serif;color:var(--teal);letter-spacing:-.04em}
+h1 {font:700 clamp(30px,3.3vw,38px)/1.3 var(--serif);letter-spacing:.025em}
+#question {margin-top:9px;line-height:1.65;color:var(--sub);font-size:17px}
+#switch {padding:4px;gap:3px;border:1px solid #dadfd6;background:#eeefe9;border-radius:14px;flex:none}
+#switch button {font-size:15px;color:#465951;padding:0 21px;min-height:44px;font-weight:550;gap:8px}
+#switch button[aria-pressed=true],.primary {background:var(--teal);color:#fff;box-shadow:0 2px 4px #16392910}
+.spread {gap:clamp(28px,4.4vw,64px);align-items:flex-start}
+.left {flex:1 1 0;min-width:0}
+.right {flex:0 0 35.5%;min-width:0}
+
+/* styles/explain.css */
+.scene {font-size:18px;line-height:1.7;margin:0 0 18px;letter-spacing:.01em}
+.figures {display:grid;gap:22px 20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.figures.three {grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 15px}
+.picture {position:relative;width:100%;aspect-ratio:2.12;overflow:hidden;border:1px solid #122e2610;border-radius:10px;background:#eeeee9;display:block}
+.pair .picture {aspect-ratio:1.55}
+.three .picture {aspect-ratio:1.25}
+.picture>svg {display:block;position:absolute;inset:0;background:#fff}
+.picture img {display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.picture.fit img {object-fit:contain;background:white}
+.picture .zoom {position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:white;background:#142c289e}
+.figures figcaption {margin-top:11px}
+.label {gap:8px;font:700 20px/1.45 var(--serif);color:#192d26}
+.label b {font:500 13px/1.1 var(--sans);letter-spacing:.04em;color:var(--teal);font-variant-numeric:tabular-nums;border-right:1px solid #b3c3b7;padding-right:7px;flex:none}
+.figures p,.note,.tip,.support {font-size:15px;line-height:1.75;color:var(--sub)}
+.figures p {margin-top:4px}
+.note {margin-top:22px;padding:15px 0 0;border-top:1px solid var(--rule);display:flex;gap:10px}
+.note svg {margin-top:3px;flex:none;color:var(--teal)}
+.figures.solo {grid-template-columns:1fr}
+.solo figure {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:center}
+.solo .picture {aspect-ratio:.82}
+.figures .textonly {border-left:2px solid #8baa92;padding-left:14px;align-self:stretch}
+.textonly figcaption {margin-top:0}
+.leaf {position:relative;padding:27px 28px 24px;border:1px solid #cfdcd0;background:#eef3eb;border-radius:16px}
+.eyebrow,.subtle {color:var(--teal);font-size:14px;gap:7px;font-weight:550}
+.eyebrow span {color:var(--muted);font-size:13px;font-weight:400}
+.bar,.pager,.tools,.status,.action,footer,dialog header,.directory-btn {justify-content:space-between;gap:12px}
+.icon-btn {width:44px;min-height:44px;color:var(--teal);margin:-9px -9px -9px 0;flex:none}
+.copy {font:700 clamp(21px,2vw,24px)/1.85 var(--serif);white-space:pre-wrap;margin:18px 0 24px;letter-spacing:.02em}
+.unit {display:inline-block;max-width:100%;vertical-align:baseline}
+.blanked .unit {font-size:.77em;display:inline-flex;align-items:center;white-space:normal;vertical-align:middle;max-width:100%;line-height:1.7;margin:5px 0}
+.blanked .prefix {display:inline-block}
+.blanked .slot {max-width:none;flex:0 1 auto}
+.cue,.figures p,.scene {text-wrap:pretty}
+.copy {text-wrap:balance}
+.corrective mark {display:inline-block;line-height:1.55;max-width:100%}
+.prefix {font-weight:400;color:var(--sub)}
+.memory {border-top:1px solid #cbd8cc;padding-top:20px}
+.memory .eyebrow {color:#92532c}
+.memory p {font:700 20px/1.75 var(--serif);margin-top:8px}
+.primary,.secondary {min-height:46px;padding:0 21px;font-size:15px;font-weight:550;gap:10px;border:1px solid transparent}
+.primary {border-color:var(--teal)}
+.secondary {border-color:#c3cfc3;color:var(--teal);background:transparent}
+.leaf>.primary {margin-top:26px;width:100%}
+.reveal {width:100%;min-height:96px;border:1px dashed #92aa98;color:var(--teal);background:#ffffff52;margin:20px 0}
+footer {border-top:1px solid #cdd3ca;margin:30px 0 20px;padding-top:9px;color:var(--muted)}
+footer small {font-size:12px;line-height:1.6}
+footer button {flex:none}
+footer .subtle {font-size:13px;font-weight:400}
+
+/* styles/practice.css */
+.work {border-top:1px solid var(--rule);padding-top:23px}
+.status {font-size:14px;color:var(--sub);min-height:34px}
+.status strong {color:var(--teal);font-weight:600}
+.status button {min-height:40px}
+.blanked {font:600 23px/2.65 var(--serif);padding:17px 0 25px;white-space:pre-wrap}
+.slot {font:600 18px/1.5 var(--sans);vertical-align:middle;background:#f0f0e9;min-width:4.4em;max-width:100%;min-height:45px;padding:5px 13px;border:1px solid #c9d3c9;border-radius:8px;color:#53655b}
+.slot small {font-size:15px;font-weight:500}
+.slot.filled {color:var(--teal);background:var(--tint)}
+.slot.active {border-color:var(--teal);outline:2px solid var(--teal);outline-offset:1px;background:white;color:var(--teal)}
+.slot.invalid,.invalid {background:var(--warning);color:var(--rust);border-color:#dfad9b}
+.pager {margin-top:12px;flex-wrap:wrap}
+.pager .dots {display:flex;gap:7px;flex-wrap:wrap}
+.dots span {width:21px;height:4px;background:#d2dcd1;border-radius:4px}
+.dots .done {background:var(--teal)}
+.dots .miss {background:#b25632}
+.cue {font:700 20px/1.6 var(--serif);margin:13px 0 15px}
+.choices {display:grid;gap:10px}
+.choice {display:flex;align-items:center;justify-content:flex-start;text-align:left;background:#fffefa;min-height:55px;padding:10px 15px;gap:13px;border:1px solid #cfd7ce;font-size:17px;line-height:1.5}
+.choice b {color:#526258;font-size:14px;font-weight:500;flex:none}
+.choice svg {margin-left:auto}
+.choice.selected,.choice.right-choice {border-color:#659782;color:var(--dark);background:#e0eee1}
+.choice.wrong-choice {border-color:#cd8f74;color:var(--rust);background:#fff0e7}
+.tip {margin-top:15px}
+.tip strong {color:var(--rust)}
+.right .action {margin-top:18px}
+.buttons {gap:12px;flex-wrap:wrap}
+.buttons .primary {flex:none}
+.result {font-size:15px;line-height:1.7;color:var(--teal);padding:14px 16px;border-radius:10px;background:#e8f2e6}
+.result.warn {color:#8b3e24;background:#f8ebe1}
+.corrective {font:600 19px/1.95 var(--serif);margin-top:14px;white-space:pre-wrap}
+.corrective mark {color:#8b361e;background:#ffdcc9;border-bottom:2px solid #b94a26;border-radius:2px}
+.corrective del {color:#923e28;text-decoration-color:#a33f20}
+
+/* styles/typing.css */
+textarea {display:block;width:100%;min-height:200px;resize:vertical;border:1px solid #c4cfc2;border-radius:12px;padding:17px 19px;line-height:2.15;letter-spacing:.03em;font-size:19px;background:repeating-linear-gradient(transparent 0 calc(2.15em - 1px),#e8eae1 calc(2.15em - 1px) 2.15em) #fffefa;background-position:0 14px;caret-color:var(--teal);margin:12px 0}
+textarea::placeholder {color:#788078;font-size:16px}
+.tools {align-items:center;flex-wrap:wrap}
+.tools small,.support,.shortcut {font-size:13px;color:var(--muted)}
+.support {margin-top:14px}
+#typing .right .copy {font-size:19px}
+#typing .plain {font-size:16px;line-height:1.85;margin-top:9px}
+.feedback {margin-top:16px}
+.feedback .subtle {margin-top:8px}
+.checklist {list-style:none;padding:0;margin-top:14px}
+.checklist li {display:flex;gap:9px;padding:8px 0;border-top:1px solid #cddccd;line-height:1.65;font-size:15px;color:var(--teal)}
+.checklist .missing {color:var(--rust)}
+.checklist svg {flex:none;margin-top:4px}
+
+/* styles/dialog.css */
+dialog {color:var(--ink);background:var(--page);padding:0;width:min(520px,92vw);max-width:none;max-height:85vh;max-height:85dvh;border:1px solid #cbd5c9;border-radius:18px;box-shadow:0 28px 110px #0f332b33}
+dialog[open] {display:flex;flex-direction:column}
+dialog::backdrop {background:rgba(12,28,24,.47);backdrop-filter:blur(3px)}
+body:has(dialog[open]) {overflow:hidden}
+dialog header {padding:10px 16px 10px 23px;border-bottom:1px solid var(--rule)}
+dialog h2 {font:700 21px/1.4 var(--serif)}
+#modalBody {overflow:auto;overscroll-behavior:contain;padding:12px 20px 20px}
+.directory-btn {width:100%;padding:10px;min-height:52px;line-height:1.5;text-align:left;font-size:16px}
+.directory-btn span {flex:1}
+.directory-btn small {font-variant-numeric:tabular-nums;color:var(--teal)}
+.directory-btn b {color:var(--muted);font-weight:400;font-size:12px}
+.directory-btn.current {background:var(--tint);color:var(--teal);font-weight:600}
+.bookselect {width:100%;padding:10px;border-radius:8px;border:1px solid var(--rule);background:#fffef9;min-height:44px;margin:5px 0 12px}
+.refs h3 {font-size:16px;margin:14px 0 5px}
+.refs ul {padding:0;list-style:none}
+.refs li,.credit {font-size:14px;line-height:1.65;padding:9px 0}
+.refs li+li {border-top:1px solid var(--rule)}
+.refs li div,.credit {font-size:13px;color:var(--sub)}
+dialog.zoomed {width:min(840px,95vw);max-height:94dvh}
+.zoomed img {width:100%;max-height:61vh;object-fit:contain}
+.zoomed figcaption {margin-top:12px;line-height:1.6}
+
+/* styles/responsive.css */
+@media(hover:hover) {
+  .nav button:enabled:hover,.icon-btn:hover,dialog header button:hover,.directory-btn:hover,#switch button[aria-pressed=false]:hover,.secondary:hover,.choice:not(.wrong-choice,.right-choice):hover {background:#dee9de}
+  .primary:hover {background:var(--dark)}
+  .subtle:hover {text-decoration:underline;text-underline-offset:4px}
+  .picture:hover .zoom {background:var(--teal)}
+}
+@media(max-width:1000px){
+  .wrap {width:92%}
+  .leaf {padding:22px 20px}
+  #switch button {padding:0 14px}
+  .right {flex-basis:37%}
+  .figures,.figures.three {gap:18px 14px}
+  .label {font-size:18px}
+  .picture {aspect-ratio:1.78}
+  .figures p {font-size:14px}
+}
+@media(max-width:800px){
+  .wrap {width:min(92%,650px)}
+  .mast-in {min-height:69px;gap:13px}
+  .intro,.spread {display:block}
+  .intro {margin:23px 0 20px}
+  #switch {margin-top:18px}
+  #switch button {flex:1;padding:0 7px;gap:6px}
+  .right {margin-top:23px}
+  .leaf {padding:22px 23px}
+  .copy {font-size:22px;margin:15px 0 18px}
+  .scene {font-size:17px;margin-bottom:15px}
+  .figures p {font-size:15px}
+  .picture {aspect-ratio:1.75}
+  .note {margin-top:16px;padding-top:13px}
+  .work {border:none;padding:0}
+  .blanked {padding:7px 0 14px;font-size:21px;line-height:2.75}
+  .slot {font-size:17px;min-width:3.6em;padding:4px 10px}
+  textarea {min-height:155px}
+  .shortcut {display:none}
+  footer {margin-top:23px}
+}
+@media(max-width:560px){
+  .wrap {width:calc(100% - 36px)}
+  .mast-in {gap:8px;min-height:62px}
+  .brand {gap:5px}
+  .brand svg {width:30px;height:30px}
+  .brand strong {font-size:19px;letter-spacing:0}
+  #subject {font-size:13px;padding-left:9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .nav {gap:0;margin-right:-9px}
+  .nav button {width:39px}
+  .nav button[data-do=directory] {gap:5px;padding:0 8px;border:0;background:none;font-size:14px}
+  .nav .list-icon {display:none}
+  .intro {margin:20px 0 17px}
+  .line {gap:11px}
+  h1 {font-size:27px}
+  #number {font-size:29px}
+  #question {font-size:16px;margin-top:6px}
+  #switch {margin-top:14px;padding:3px}
+  #switch button {font-size:14px;min-height:44px;padding:0 3px}
+  .scene {font-size:16px;margin-bottom:13px}
+  .figures {gap:16px 12px}
+  .figures.three {grid-template-columns:1fr;gap:14px}
+  .figures.three figure {display:grid;grid-template-columns:36% minmax(0,1fr);gap:12px;align-items:center}
+  .figures.three figcaption {margin:0}
+  .figures.three .textonly {display:block}
+  .picture,.pair .picture {aspect-ratio:1.47;border-radius:7px}
+  .picture .zoom {height:23px;width:23px;bottom:5px;right:5px}
+  .picture .zoom svg {width:14px}
+  .figures figcaption {margin-top:8px}
+  .label {font-size:18px;gap:5px}
+  .label b {font-size:11px;padding-right:5px}
+  .figures p {font-size:14px;line-height:1.65;margin-top:3px}
+  .note {font-size:14px}
+  .right {margin-top:19px}
+  .leaf {padding:19px 18px;border-radius:13px}
+  .memory {padding-top:15px}
+  .memory p {margin-top:5px}
+  .leaf>.primary {margin-top:20px}
+  .copy {font-size:20px;letter-spacing:.01em}
+  .solo figure {gap:15px;grid-template-columns:39% minmax(0,1fr)}
+  .solo .picture {aspect-ratio:.6}
+  .tools .buttons {width:100%;justify-content:space-between}
+  .tools .primary {flex:1}
+  #typing .tools small {display:none}
+  .choice {font-size:16px;min-height:48px}
+  .blanked {font-size:19px;line-height:2.85}
+  .blanked .unit {font-size:.63em}
+  .slot {min-width:3em;font-size:16px;padding:4px 8px}
+  .status {font-size:13px}
+  .cue {font-size:18px;margin:9px 0 13px}
+  .pager {margin-top:6px}
+  .dots span {width:15px}
+  .primary,.secondary {padding:0 15px}
+  .buttons {gap:10px}
+  footer {flex-direction:column;align-items:flex-start;gap:0;padding-top:3px}
+  #modalBody {padding:10px 14px 16px}
+  .directory-btn {font-size:15px;padding:8px;gap:9px}
+}
+@media(max-width:370px){
+  .wrap {width:calc(100% - 28px)}
+  .brand strong {display:none}
+  #subject {padding:0;border:none}
+  .label {font-size:17px}
+  .leaf {padding:17px 14px}
+  #switch button {gap:4px;font-size:13px}
+  #switch button svg {width:15px}
+  .primary,.secondary {padding:0 12px;font-size:14px}
+  .label b {display:none}
+  .slot {min-width:2.7em}
+  .dots span {width:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap mast-in">
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 40 40" width="38" height="38" fill="none">
+          <path d="M3 11C14 12 19 17 19 33 8 30 4 23 3 11Z" fill="#80a98b"/>
+          <path d="M36 4C36 20 33 29 20 33 18 16 23 10 36 4Z" fill="#17574b"/>
+          <path d="M20 34C22 25 25 19 31 12M19 33C17 26 13 21 9 18" stroke="#faf9f5" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="13" cy="7" r="3" fill="#ce7443"/>
+        </svg>
+        <strong>BeBayKa</strong>
+      </div>
+      <span id="subject"></span>
+      <nav class="nav" aria-label="切换题目">
+        <button data-do="prev" title="上一题" aria-label="上一题"></button>
+        <button data-do="directory" aria-label="题目目录" aria-haspopup="dialog"></button>
+        <button data-do="next" title="下一题" aria-label="下一题"></button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div class="heading">
+        <div class="line"><span id="number"></span><h1 id="title" tabindex="-1"></h1></div>
+        <p id="question"></p>
+      </div>
+      <div id="switch" role="group" aria-label="学习方式"></div>
+    </div>
+    <section id="study" aria-labelledby="title"></section>
+    <footer>
+      <button class="subtle" data-do="sources" aria-haspopup="dialog"></button>
+      <small id="notice"></small>
+    </footer>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <header><h2 id="modalTitle"></h2><button data-do="close" aria-label="关闭" autofocus></button></header>
+    <div id="modalBody"></div>
+  </dialog>
+  <div class="sr" id="announce" role="status" aria-live="polite"></div>
+  <noscript>请使用允许 JavaScript 的浏览器打开本页。</noscript>
+  <script type="application/json" id="decks">[{"id":"clinical-basics","title":"临床医学概论","notice":"仅供考试复习，临床处置请遵循专业指导。","items":[{"page":5,"title":"分娩的四大因素","question":"简述决定分娩的因素。","answer":"分娩因素：产力、产道、胎儿、精神心理。","prefix":"分娩因素：","kind":"原文","scene":"宝宝要出生，谁在推、经过哪儿、谁要通过？最后别漏掉妈妈的感受。","note":"这题问影响分娩的条件。遇到“产程”两个字，才按时间写三个阶段。","memory":"力、道、儿、心。","cards":[{"label":"产力","text":"子宫收缩提供主要推力。把宫缩想成一阵阵向前推的力量。","image":"contraction","alt":"宫缩、宫颈受压与激素反馈的循环图"},{"label":"产道","text":"先看骨盆围成的通道。除了骨头，宫颈、阴道等软组织也参与。","image":"pelvis","alt":"骨盆示意图，中央是可供通过的空间"},{"label":"胎儿","text":"看胎头和骨盆的相对位置。宝宝的大小、朝向都会影响通过。","image":"position","alt":"胎儿在母体内的姿势及胎头和骨盆的位置"},{"label":"精神心理","text":"产妇可能紧张或害怕。想到助产人员的交流和安抚，就能补上这点。","image":"midwife","alt":"助产人员为孕妇做产前检查的场景"}],"blanks":[{"text":"产力","cue":"宫缩提供的推动力量，统称什么？","wrong":["产程","产势"],"tip":"力量回答“靠什么推”，产程说的是经过哪一阶段。"},{"text":"产道","cue":"骨性和软性两部分合起来叫什么？","wrong":["骨盆","宫颈"],"tip":"骨盆和宫颈只各占一部分，要写通道的总称。"},{"text":"胎儿","cue":"大小、胎位和姿势共同描述谁？","wrong":["胎位","胎头"],"tip":"题目要的是整个对象，胎位和胎头只描述其中一面。"},{"text":"精神心理","cue":"紧张、恐惧归入原文哪一类因素？","wrong":["精神状态","心理压力"],"tip":"按原句写出“精神”和“心理”两部分，别把它缩成一种情绪。"}],"refs":[{"title":"OpenStax · 影响分娩过程的因素","url":"https://openstax.org/books/maternal-newborn-nursing/pages/15-1-factors-influencing-the-process-of-labor-and-birth"}],"parts":["","、","、","、","。"]},{"page":6,"title":"肺炎的治疗","question":"简述肺炎的治疗原则。","answer":"肺炎治疗：抗感染、对症支持、防治并发症。","prefix":"肺炎治疗：","kind":"原文","scene":"肺部发生感染，患者又有发热、缺氧。治疗要同时顾到哪三件事？","note":"只写“退热、吸氧”容易漏项，它们都属于对症支持。再补上针对病因和防治并发症。","memory":"治病因 → 稳症状 → 防恶化。","cards":[{"label":"抗感染","text":"图中是肺炎链球菌。要针对病因选治疗，病原不同，用药也会不同。","image":"pneumococcus","alt":"显微镜下的肺炎链球菌"},{"label":"对症支持","text":"图中是鼻导管。缺氧时由医护人员评估是否给氧，帮助维持呼吸。","image":"oxygen","alt":"鼻导管给氧示范"},{"label":"防治并发症","text":"病情加重可能出现呼吸衰竭。要早识别、及时处理。","image":"ventilator","alt":"严重呼吸功能障碍可能用到的呼吸机"}],"blanks":[{"text":"抗感染","cue":"直接针对引起肺炎的病原体，原文用哪个总称？","wrong":["抗炎症","抗细菌"],"tip":"病原体可能有多种，只写细菌会缩小范围。"},{"text":"对症支持","cue":"缓解发热、缺氧并维持身体功能，原文怎样概括？","wrong":["对因治疗","呼吸支持"],"tip":"呼吸支持只覆盖一部分，要兼顾缓解症状和维持功能。"},{"text":"防治并发症","cue":"原句要求对可能出现的新问题，预防和处理都写到。","wrong":["预防并发症","治疗并发症"],"tip":"“防治”同时包括事前预防和发生后的治疗。"}],"refs":[{"title":"美国国立心肺血液研究所 · 肺炎治疗","url":"https://www.nhlbi.nih.gov/health/pneumonia/treatment"}],"parts":["","、","、","。"]},{"page":7,"title":"早孕诊断","question":"简述早期妊娠的诊断方法。","answer":"早孕诊断：停经、早孕反应、妇检、血或尿hCG、超声检查。","prefix":"早孕诊断：","kind":"原文","scene":"月经没来，又有恶心。先问病史、看反应、做妇科检查，再用哪两项检查确认？","note":"停经、恶心都只是线索。妇检观察身体变化，hCG 看激素，超声看位置，三者各回答一个问题。","memory":"停、反、妇，查激素、做超声。","cards":[{"label":"血或尿 hCG","text":"图中是尿妊娠试纸。它查的是人绒毛膜促性腺激素，血液也能检测。","image":"test","alt":"两道显色线的尿妊娠试纸示例"},{"label":"超声检查","text":"看图中标出的孕囊、卵黄囊和胚胎。超声能帮助判断孕囊的位置与发育。","image":"ultrasound","alt":"着色标出孕囊、卵黄囊和胚胎的早孕超声图"}],"blanks":[{"text":"停经","cue":"月经到期没有来，原文用哪两个字？","wrong":["闭经","绝经"],"tip":"这题按早孕病史的原词写“停经”。"},{"text":"早孕反应","cue":"把怀孕早期恶心、呕吐等表现合在一起，原文叫什么？","wrong":["妊娠剧吐","妊娠反应"],"tip":"要点含“早”字，剧吐是更严重的情况。"},{"text":"妇检","cue":"由医生检查生殖器官的变化，原文简写为？","wrong":["宫检","产检"],"tip":"本句用“妇检”指妇科检查，产检的范围更广。"},{"text":"血或尿hCG","cue":"能从两种标本中检测的妊娠相关激素，原句怎样写？","wrong":["血或尿LH","血或尿FSH"],"tip":"记住小写 h、大写 CG。LH 和 FSH 是另外两种激素。"},{"text":"超声检查","cue":"哪种影像检查能帮助确认孕囊的位置？","wrong":["宫腔镜检查","胎心监护"],"tip":"超声能观察孕囊。胎心监护回答的是另一个问题。"}],"refs":[{"title":"MedlinePlus · 妊娠试验与 hCG","url":"https://medlineplus.gov/lab-tests/pregnancy-test/"},{"title":"MSD 诊疗手册 · 孕期评估","url":"https://www.msdmanuals.com/professional/gynecology-and-obstetrics/approach-to-the-pregnant-woman-and-prenatal-care/evaluation-of-the-obstetric-patient"}],"parts":["","、","、","、","、","。"]},{"page":8,"title":"高血压靶损害","question":"简述高血压的靶器官损害。","answer":"高血压靶损害：左室肥厚、卒中、蛋白尿、视网膜病变、动脉硬化。","prefix":"高血压靶损害：","kind":"原文","scene":"长期高血压会影响哪些部位？先在心里走一遍心、脑、肾、眼，再补血管。","note":"别只写五个器官。题目问的是“损害”，每想到一个部位，就把它对应的改变写出来。","memory":"心、脑、肾、眼、血管。","cards":[{"label":"心脏 · 左室肥厚","text":"左心室顶着更高压力把血送出去，心肌可能逐渐变厚。","image":"heart","alt":"左心室肌壁增厚的横断面图"},{"label":"脑 · 卒中","text":"脑血管堵塞或破裂都可能引发卒中。图中展示的是缺血性卒中。","image":"stroke","alt":"缺血性卒中的血管阻塞示意"},{"label":"肾 · 蛋白尿","text":"肾脏的过滤结构受损，蛋白质可能漏入尿液，尿检能发现。","image":"urine","alt":"用于实验室检测的尿液标本杯"},{"label":"眼和血管","text":"眼底小血管受损可见视网膜病变。最后再补全身的动脉硬化。","image":"retina","alt":"高血压相关视网膜病变的眼底照片"}],"blanks":[{"text":"左室肥厚","cue":"把血泵到全身的心室，长期负荷增加后肌壁会怎样？","wrong":["右室肥厚","左房肥厚"],"tip":"体循环的泵是左心室，所以写左室。"},{"text":"卒中","cue":"脑血管堵塞或破裂造成的急性脑损害，合称什么？","wrong":["脑梗死","脑出血"],"tip":"缺血性和出血性都要涵盖，写总称“卒中”。"},{"text":"蛋白尿","cue":"肾小球受损，蛋白质漏到尿中，叫作什么？","wrong":["血尿","糖尿"],"tip":"这里丢失的是蛋白质，答案要体现这一点。"},{"text":"视网膜病变","cue":"眼底小血管受累，对应的眼部改变是什么？","wrong":["角膜病变","晶状体病变"],"tip":"眼底所见的是视网膜及其血管。"},{"text":"动脉硬化","cue":"原文最后单列的血管壁改变是什么？","wrong":["静脉硬化","动脉痉挛"],"tip":"长期改变强调动脉壁变硬，痉挛描述收缩。"}],"refs":[{"title":"世界卫生组织 · 高血压与并发症","url":"https://www.who.int/news-room/fact-sheets/detail/hypertension"},{"title":"美国心脏协会 · 高血压和肾脏","url":"https://www.heart.org/en/health-topics/high-blood-pressure/health-threats-from-high-blood-pressure/high-blood-pressure-and-your-kidneys"},{"title":"美国心脏协会 · 高血压造成的健康风险","url":"https://www.heart.org/en/health-topics/high-blood-pressure/health-threats-from-high-blood-pressure"}],"parts":["","、","、","、","、","。"]},{"page":9,"title":"恶性肿瘤的治疗","question":"简述恶性肿瘤的综合治疗手段。","answer":"恶性肿瘤治疗：手术、放疗、化疗、靶向、免疫、内分泌治疗。","prefix":"恶性肿瘤治疗：","kind":"原文","scene":"先想到手术切除，再看下面四种方法。最后，还有一种从激素入手。","note":"补齐首尾两项。手术直接切除病灶，内分泌治疗干预激素信号。具体组合取决于肿瘤类型和病情。","memory":"手、放、化、靶、免、内。","cards":[{"label":"放疗","text":"图中设备把放射线对准病灶，损伤肿瘤细胞。","image":"radiation","alt":"放射治疗设备与治疗前定位"},{"label":"化疗","text":"用药物杀伤或抑制癌细胞。照片中的患者正在接受化疗。","image":"chemo","alt":"接受化疗并使用冷却手套的患者"},{"label":"靶向","text":"先寻找与肿瘤生长有关的特定分子，再选针对它的药物。","image":"targeted","alt":"按患者与疾病特征选择靶向治疗的示意图"},{"label":"免疫","text":"帮助免疫系统识别或攻击肿瘤。图中展示一种 T 细胞疗法。","image":"immune","alt":"改造 T 细胞并回输的免疫治疗示意图"}],"blanks":[{"text":"手术","cue":"直接切除病灶属于哪一种？","wrong":["放疗","化疗"],"tip":"切除是手术的动作。"},{"text":"放疗","cue":"利用放射线损伤肿瘤细胞的是哪一种？","wrong":["化疗","热疗"],"tip":"放射线对应放疗，热疗用的是热。"},{"text":"化疗","cue":"传统细胞毒性药物治疗，原文缩写为？","wrong":["放疗","靶向"],"tip":"这里强调传统化学药物杀伤或抑制癌细胞。"},{"text":"靶向","cue":"针对特定分子靶点，原文用哪两个字？","wrong":["免疫","化疗"],"tip":"先找特定靶点，再选药。"},{"text":"免疫","cue":"激活人体自身防御机制对抗肿瘤，对应哪一类？","wrong":["靶向","内分泌"],"tip":"人体识别和攻击异常细胞，联想到免疫系统。"},{"text":"内分泌","cue":"干预部分肿瘤依赖的激素信号，补全最后一项。","wrong":["免疫","靶向"],"tip":"激素信号提示内分泌治疗。"}],"refs":[{"title":"美国国家癌症研究所 · 肿瘤治疗类型","url":"https://www.cancer.gov/about-cancer/treatment/types"}],"parts":["","、","、","、","、","、","治疗。"]},{"page":10,"title":"三个产程","question":"简述正常分娩的三个产程。","answer":"三产程：宫颈扩张期、胎儿娩出期、胎盘娩出期。","prefix":"三产程：","kind":"原文","scene":"把分娩想成连续的三个画面。每一段结束时，发生了什么？","note":"宝宝出生只到第二产程的终点。还要再写出第三产程，才算把这题答全。","memory":"开宫口 → 出宝宝 → 出胎盘。","cards":[{"label":"宫颈扩张期","text":"从规律宫缩、宫颈逐渐扩张，到宫口开全。","image":"birth","alt":"第一产程结束时宫口开全","view":[452,66,279,296,767,1200]},{"label":"胎儿娩出期","text":"从宫口开全，到宝宝整个娩出。","image":"birth","alt":"第二产程末胎儿娩出","view":[461,739,265,225,767,1200]},{"label":"胎盘娩出期","text":"从胎儿娩出，到胎盘娩出。","image":"birth","alt":"第三产程胎盘和胎膜娩出","view":[461,1010,265,180,767,1200]}],"blanks":[{"text":"宫颈扩张期","cue":"第一产程以宫口开全为终点，原文叫什么？","wrong":["宫颈成熟期","胎儿下降期"],"tip":"第一阶段看宫口从开始扩张到开全。"},{"text":"胎儿娩出期","cue":"第二产程从宫口开全到谁娩出？","wrong":["胎盘娩出期","胎儿衔接期"],"tip":"第二阶段的终点是宝宝整个娩出。"},{"text":"胎盘娩出期","cue":"宝宝出生之后，第三产程的完整名称是什么？","wrong":["胎盘剥离期","胎儿娩出期"],"tip":"胎盘剥离后还要娩出，原文用“娩出期”。"}],"refs":[{"title":"OpenStax · 分娩各阶段","url":"https://openstax.org/books/maternal-newborn-nursing/pages/15-2-stages-of-labor"}],"parts":["","、","、","。"]},{"page":11,"title":"腹痛的三种类型","question":"简述腹痛的发病机制及各类腹痛的临床特点。","answer":"腹痛：内脏痛因牵拉或痉挛，定位模糊；躯体痛因壁腹膜受刺激，定位准；牵涉痛经同节段神经传导，痛在远处。","prefix":"腹痛：","kind":"原文","scene":"“说不清哪儿疼”“能用一根手指指出来”“疼在另一个地方”，三句话各对应哪类痛？","note":"每类都写“原因＋疼在哪里”。例如胆囊出现问题，疼痛有时会牵涉到右肩胛附近。","memory":"内脏模糊、躯体准确、牵涉远处。","cards":[{"label":"内脏痛 · 说不清","text":"内脏被牵拉或发生痉挛，痛感常较模糊，难在腹部分区图上指出一个点。","image":"regions","alt":"腹部体表分区示意图"},{"label":"躯体痛 · 指得准","text":"贴着腹壁的壁腹膜受刺激，疼痛位置往往更明确。","image":"peritoneum","alt":"腹膜从腹壁向脏器反折的解剖示意图"},{"label":"牵涉痛 · 隔得远","text":"不同部位的信号汇入相同脊髓节段，疼痛可能出现在病灶以外。","image":"pain","alt":"内脏相关的体表牵涉痛区域分布图"}],"blanks":[{"text":"牵拉或痉挛","cue":"内脏受拉，或平滑肌强烈收缩。原句把哪两种原因并列？","wrong":["受压或摩擦","扭转或挤压"],"tip":"抓住受拉和痉挛两种机制，连接词是“或”。"},{"text":"定位模糊","cue":"内脏痛常常难以指出一个点，原文如何形容？","wrong":["定位准确","定位固定"],"tip":"内脏痛往往难以明确定位。"},{"text":"壁腹膜受刺激","cue":"躯体痛来自贴着腹壁的哪层组织受刺激？","wrong":["脏腹膜受刺激","肠黏膜受刺激"],"tip":"和腹壁相贴的是壁腹膜，别把“壁”换成“脏”。"},{"text":"定位准","cue":"与内脏痛相对，躯体痛的位置特点是什么？","wrong":["定位模糊","定位游移"],"tip":"想象用手准确指出疼痛处。"},{"text":"同节段神经传导","cue":"牵涉痛来自信号在相同脊髓节段汇合，原文怎样概括？","wrong":["不同节段神经传导","同侧外周神经传导"],"tip":"关键是“同节段”，和是否同侧是两回事。"},{"text":"痛在远处","cue":"感到疼的位置离原发病灶较远，原文怎么说？","wrong":["痛在局部","痛在原处"],"tip":"牵涉痛的痛感可出现在病灶以外。"}],"refs":[{"title":"MSD 诊疗手册 · 急性腹痛的三种机制","url":"https://www.msdmanuals.com/professional/gastrointestinal-disorders/acute-abdomen-and-surgical-gastroenterology/acute-abdominal-pain"}],"parts":["内脏痛因","，","；躯体痛因","，","；牵涉痛经","，","。"]},{"page":12,"title":"腹部检查","question":"简述腹部体格检查的主要内容及顺序。","answer":"腹检：视外形、听肠鸣音、叩移动性浊音、触压痛及包块。","prefix":"腹检：","kind":"原文","scene":"想象你正站在患者床边。先看一眼，接下来该拿听诊器，还是直接用手检查？","note":"为什么先听？叩诊和触诊可能影响肠道活动。先听，才能尽量保留原来的肠鸣音。","memory":"视、听、叩、触。","cards":[{"label":"视外形","text":"先看腹部是否对称，有没有膨隆或凹陷。","image":"inspection","alt":"腹部外形和四象限分区照片"},{"label":"听肠鸣音","text":"蓝点标出听诊位置。听一听肠道活动产生的声音。","image":"auscultation","alt":"四个蓝点标出腹部的听诊位置"},{"label":"叩移动性浊音","text":"图示叩诊手势。比较变换体位前后，浊音区会不会移动。","image":"percussion","alt":"一手指尖敲击另一手中指，示范间接叩诊手势"},{"label":"触压痛及包块","text":"最后用手触诊，分清哪里按着痛、有没有摸到包块。","image":"palpation","alt":"在模型腹部示范手指并拢进行触诊"}],"blanks":[{"text":"视外形","cue":"按课本顺序，第一步用眼观察哪一项？","wrong":["视体位","视面容"],"tip":"这一题看的是腹部外形。体位和面容属于一般观察。"},{"text":"听肠鸣音","cue":"第二步要听肠蠕动产生的声音，原文写什么？","wrong":["听血管杂音","听腹膜摩擦音"],"tip":"肠道活动产生肠鸣音。血管杂音也能听到，但不对应此提示。"},{"text":"叩移动性浊音","cue":"换体位后比较浊音区变化，原文用哪一项？","wrong":["叩固定性浊音","叩肝浊音界"],"tip":"游离液体可随体位改变而移动，所以要把“移动性”写全。"},{"text":"触压痛及包块","cue":"最后一步既检查按压痛，也摸异常肿块，原文怎样合写？","wrong":["触压痛及反跳痛","触肌紧张及包块"],"tip":"要有“压痛”和“包块”两个对象。只写触诊这个动作还不够。"}],"refs":[{"title":"Open RN · 腹部检查的顺序与要点","url":"https://wtcs.pressbooks.pub/nursingskills/chapter/12-3-gastrointestinal-and-genitourinary-assessment/"},{"title":"多伦多都会大学 · 腹部听诊","url":"https://pressbooks.library.torontomu.ca/assessmentnursingmain/chapter/abdomen-auscultation/"},{"title":"多伦多都会大学 · 腹部叩诊","url":"https://pressbooks.library.torontomu.ca/assessmentnursingmain/chapter/abdomen-percussion/"}],"parts":["","、","、","、","。"]},{"page":13,"title":"传染病的基本特征","question":"简述传染病的基本特征。","answer":"传染病：病原体、传染性、流行病学特征、感染后免疫。","prefix":"传染病：","kind":"原文","scene":"把一次流行当成一条时间线。谁引起、怎样传、在哪些人中出现、感染后又怎样？","note":"别把“病原体”写成“传染源”。前者是致病的微生物等，后者是排出病原体的人或动物等。感染后免疫的强度和持续时间会有差异。","memory":"谁致病 → 能传播 → 有分布 → 留免疫。","cards":[{"label":"病原体","text":"先找致病的“谁”。图中是麻疹病毒的显微图。","image":"virus","alt":"电镜下的麻疹病毒颗粒"},{"label":"传染性","text":"病原体能沿一定途径传播。打喷嚏展示了飞沫散出的情形。","image":"sneeze","alt":"打喷嚏时从口鼻散出的飞沫"},{"label":"流行病学特征","text":"看时间、地点和人群分布。不同颜色的线表示各地每周病例数的变化。","image":"weekly","alt":"西非埃博拉疫情中不同地区的每周新增病例曲线"},{"label":"感染后免疫","text":"感染后机体可能获得一定免疫力。图中的 Y 形结构是抗体。","image":"antibody","alt":"抗体的 Y 形结构及抗原结合位点"}],"blanks":[{"text":"病原体","cue":"病毒、细菌等致病因素，合称什么？","wrong":["传染源","携带者"],"tip":"病原体是致病者，传染源则是病原体传出来的来源。"},{"text":"传染性","cue":"能够经一定途径传给其他人，体现哪一种性质？","wrong":["致病性","易感性"],"tip":"能传播说的是传染性，能引起疾病说的是致病性。"},{"text":"流行病学特征","cue":"时间、地区和人群的分布规律，原文怎样概括？","wrong":["临床表现特征","病原生物学特征"],"tip":"时间、地点、人群是流行病学描述分布的三个维度。"},{"text":"感染后免疫","cue":"经历一次自然感染之后可能形成什么？","wrong":["接种后免疫","先天性免疫"],"tip":"这里要注明免疫发生在感染后，其持续时间因病而异。"}],"refs":[{"title":"南方医科大学 · 传染病学总论","url":"https://aike.smu.edu.cn/pluginfile.php/503953/mod_resource/content/1/%E6%84%9F%E6%9F%93%E5%86%85%E7%A7%91-%E4%BC%A0%E6%9F%93%E7%97%85%E5%AD%A6%E6%80%BB%E8%AE%BA-%E5%88%98%E5%BF%97%E5%8D%8E.pdf#page=19"},{"title":"美国 CDC · 感染链与传播途径","url":"https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson1/section10.html"}],"parts":["","、","、","、","。"]},{"page":14,"title":"糖尿病酮症酸中毒","question":"简述糖尿病酮症酸中毒的治疗原则。","answer":"酮症酸中毒：补液、小剂量胰岛素、监测补钾、必要时纠酸、去除诱因。","prefix":"酮症酸中毒：","kind":"原文","scene":"胰岛素不足，酮体积聚，身体还会丢失水和电解质。把每个问题和一个处理方向配起来。","note":"最后还要查找并处理感染等诱因。酮症酸中毒是急症，应立即就医。补钾和胰岛素需结合化验，碳酸氢钠不作常规治疗。","memory":"液、胰、钾、酸、因。","cards":[{"label":"脱水 → 补液","text":"尿量增多可带走水分，治疗时需要评估并补充液体。","image":"fluids","alt":"静脉输液袋与输液管"},{"label":"酮体增多 → 胰岛素","text":"胰岛素有助于抑制酮体继续生成。原句“小剂量”也要记住。","image":"insulin","alt":"两瓶胰岛素制剂示例，图片不代表具体用药选择"},{"label":"钾变化 → 监测补钾","text":"治疗过程中血钾会变化，要看检测结果决定是否补钾。低钾会影响心电活动。","image":"ecg","alt":"低钾血症的心电图示例"},{"label":"严重酸中毒 → 必要时纠酸","text":"血气检查帮助评估酸中毒程度。是否需要额外纠酸，由医生根据病情判断。","image":"acid","alt":"血气检测及酸碱指标示意"}],"blanks":[{"text":"补液","cue":"针对水分大量丢失，原文概括的第一项是什么？","wrong":["补糖","补钾"],"tip":"先对应脱水这个问题，写“补液”。"},{"text":"小剂量胰岛素","cue":"补全原文明示的剂量特点和药物名称。","wrong":["短效胰岛素","基础胰岛素"],"tip":"原句要写剂量特点。短效描述作用时间，基础描述用途。"},{"text":"监测补钾","cue":"哪个词组同时包括动态观察和按检查结果补充钾？","wrong":["监测血钾","监测补钠"],"tip":"只写监测少了按需补充，只写补钾又漏了监测。"},{"text":"必要时纠酸","cue":"纠酸需按病情判断。哪种写法保留了原句的条件？","wrong":["必要时查血气","评估酸中毒"],"tip":"这里考的是“必要时”采取的处理，查血气是评估。"},{"text":"去除诱因","cue":"感染等因素可能诱发发作，最后一项的处理目标是什么？","wrong":["查找诱因","监测诱因"],"tip":"查到原因之后还要处理它，记住动词“去除”。"}],"refs":[{"title":"多学会成人高血糖危象共识 · 治疗、血钾与纠酸","url":"https://diabetesjournals.org/care/article/doi/10.2337/dci24-0032/156808/Hyperglycemic-Crises-in-Adults-With-Diabetes-A"},{"title":"PubMed · 2024 年共识摘要","url":"https://pubmed.ncbi.nlm.nih.gov/39052901/"}],"parts":["","、","、","、","、","。"]}],"images":{"contraction":{"title":"106 Pregnancy-Positive Feedback.jpg","author":"OpenStax","url":"https://commons.wikimedia.org/wiki/File:106_Pregnancy-Positive_Feedback.jpg","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","src":"demo/images/contraction.webp","fit":true,"change":"适配尺寸，转为 WebP"},"pelvis":{"title":"Gray241.png","author":"Henry Vandyke Carter","url":"https://commons.wikimedia.org/wiki/File:Gray241.png","license":"Public domain","licenseUrl":"https://creativecommons.org/publicdomain/mark/1.0/","src":"demo/images/pelvis.webp","fit":true,"change":"适配尺寸，转为 WebP"},"position":{"title":"Bumm 158 lg.jpg","author":"Ernst Bumm \u0026 Albrecht Mayer","url":"https://commons.wikimedia.org/wiki/File:Bumm_158_lg.jpg","license":"Public domain","licenseUrl":"https://creativecommons.org/publicdomain/mark/1.0/","src":"demo/images/position.webp","fit":true,"change":"适配尺寸，转为 WebP"},"midwife":{"title":"Pregnancy Check Up.jpg","author":"Jacob Sippel","url":"https://commons.wikimedia.org/wiki/File:Pregnancy_Check_Up.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","src":"demo/images/midwife.webp","change":"适配尺寸，转为 WebP"},"pneumococcus":{"title":"Streptococcus pneumoniae.jpg","author":"CDC / Janice Carr","url":"https://commons.wikimedia.org/wiki/File:Streptococcus_pneumoniae.jpg","license":"Public domain","licenseUrl":"https://creativecommons.org/publicdomain/mark/1.0/","src":"demo/images/pneumococcus.webp","change":"适配尺寸，转为 WebP"},"oxygen":{"title":"Nasalprongs.JPG","author":"James Heilman, MD","url":"https://commons.wikimedia.org/wiki/File:Nasalprongs.JPG","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","src":"demo/images/oxygen.webp","fit":true,"change":"适配尺寸，转为 WebP"},"ventilator":{"title":"Servo I Ventilator.jpg","author":"BreathDriver","url":"https://commons.wikimedia.org/wiki/File:Servo_I_Ventilator.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","src":"demo/images/ventilator.webp","fit":true,"change":"适配尺寸，转为 WebP"},"test":{"title":"Pregnancy Test Positive.jpg","author":"Joe Goldberg","url":"https://commons.wikimedia.org/wiki/File:Pregnancy_Test_Positive.jpg","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/","src":"demo/images/test.webp","fit":true,"change":"适配尺寸，转为 WebP"},"ultrasound":{"title":"Ultrasound of embryo at 5 weeks, colored.png","author":"Mikael Häggström，原图 X.Compagnion","url":"https://commons.wikimedia.org/wiki/File:Ultrasound_of_embryo_at_5_weeks,_colored.png","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","src":"demo/images/ultrasound.webp","fit":true,"change":"适配尺寸，转为 WebP"},"heart":{"title":"Heart left ventricular hypertrophy sa.jpg","author":"Patrick J. Lynch, medical illustrator","url":"https://commons.wikimedia.org/wiki/File:Heart_left_ventricular_hypertrophy_sa.jpg","license":"CC BY 2.5","licenseUrl":"https://creativecommons.org/licenses/by/2.5/","src":"demo/images/heart.webp","fit":true,"change":"适配尺寸，转为 WebP"},"stroke":{"title":"Ischemic Stroke.svg","author":"ElinorHunt","url":"https://commons.wikimedia.org/wiki/File:Ischemic_Stroke.svg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","src":"demo/images/stroke.webp","fit":true,"change":"栅格化、适配尺寸，转为 WebP"},"urine":{"title":"2020-04-03 10.07.45 Wonju Sevrance Christian Hospital Healthcare Center.jpg","author":"Choi Kwang-mo","url":"https://commons.wikimedia.org/wiki/File:2020-04-03_10.07.45_Wonju_Sevrance_Christian_Hospital_Healthcare_Center.jpg","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","src":"demo/images/urine.webp","change":"适配尺寸，转为 WebP"},"retina":{"title":"Hypertensiveretinopathy.jpg","author":"Frank Wood","url":"https://commons.wikimedia.org/wiki/File:Hypertensiveretinopathy.jpg","license":"CC BY 3.0","licenseUrl":"https://creativecommons.org/licenses/by/3.0/","src":"demo/images/retina.webp","fit":true,"change":"适配尺寸，转为 WebP"},"radiation":{"title":"Radiation therapy.jpg","author":"Dina Wakulchik","url":"https://commons.wikimedia.org/wiki/File:Radiation_therapy.jpg","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/","src":"demo/images/radiation.webp","change":"适配尺寸，转为 WebP"},"chemo":{"title":"Chemotherapy with acral cooling.jpg","author":"Jenny Mealing","url":"https://commons.wikimedia.org/wiki/File:Chemotherapy_with_acral_cooling.jpg","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/","src":"demo/images/chemo.webp","fit":true,"change":"适配尺寸，转为 WebP"},"targeted":{"title":"Targeted Therapy.svg","author":"Simon Caulton","url":"https://commons.wikimedia.org/wiki/File:Targeted_Therapy.svg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","src":"demo/images/targeted.webp","fit":true,"change":"栅格化、适配尺寸，转为 WebP"},"immune":{"title":"CAR T-cell Therapy.svg","author":"Reyasingh56","url":"https://commons.wikimedia.org/wiki/File:CAR_T-cell_Therapy.svg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","src":"demo/images/immune.webp","fit":true,"change":"栅格化、适配尺寸，转为 WebP"},"birth":{"title":"2920 Stages of Childbirth-en.svg","author":"Jmarchn","url":"https://commons.wikimedia.org/wiki/File:2920_Stages_of_Childbirth-en.svg","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","src":"demo/images/birth.webp","fit":true,"change":"栅格化、适配尺寸，转为 WebP，卡片按产程分段展示"},"regions":{"title":"Gray1220.svg","author":"Henry Vandyke Carter","url":"https://commons.wikimedia.org/wiki/File:Gray1220.svg","license":"Public domain","licenseUrl":"https://creativecommons.org/publicdomain/mark/1.0/","src":"demo/images/regions.webp","fit":true,"change":"栅格化、适配尺寸，转为 WebP"},"peritoneum":{"title":"Gray1040.png","author":"Henry Vandyke Carter","url":"https://commons.wikimedia.org/wiki/File:Gray1040.png","license":"Public domain","licenseUrl":"https://creativecommons.org/publicdomain/mark/1.0/","src":"demo/images/peritoneum.webp","fit":true,"change":"适配尺寸，转为 WebP"},"pain":{"title":"1506 Referred Pain Chart.jpg","author":"OpenStax College","url":"https://commons.wikimedia.org/wiki/File:1506_Referred_Pain_Chart.jpg","license":"CC BY 3.0","licenseUrl":"https://creativecommons.org/licenses/by/3.0/","src":"demo/images/pain.webp","fit":true,"change":"适配尺寸，转为 WebP"},"virus":{"title":"Measles virus.JPG","author":"CDC / Cynthia S. Goldsmith","url":"https://commons.wikimedia.org/wiki/File:Measles_virus.JPG","license":"Public domain","licenseUrl":"https://creativecommons.org/publicdomain/mark/1.0/","src":"demo/images/virus.webp","change":"适配尺寸，转为 WebP"},"sneeze":{"title":"Sneeze.JPG","author":"CDC / James Gathany","url":"https://commons.wikimedia.org/wiki/File:Sneeze.JPG","license":"Public domain","licenseUrl":"https://creativecommons.org/publicdomain/mark/1.0/","src":"demo/images/sneeze.webp","change":"适配尺寸，转为 WebP"},"weekly":{"title":"2014 West Africa Ebola Epidemic - New Cases per Week.svg","author":"Delphi234","url":"https://commons.wikimedia.org/wiki/File:2014_West_Africa_Ebola_Epidemic_-_New_Cases_per_Week.svg","license":"CC0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","src":"demo/images/weekly.webp","fit":true,"change":"栅格化、适配尺寸，转为 WebP"},"antibody":{"title":"Antibody.svg","author":"Fvasconcellos","url":"https://commons.wikimedia.org/wiki/File:Antibody.svg","license":"Public domain","licenseUrl":"https://creativecommons.org/publicdomain/mark/1.0/","src":"demo/images/antibody.webp","fit":true,"change":"栅格化、适配尺寸，转为 WebP"},"fluids":{"title":"Infuuszakjes.jpg","author":"Harmid","url":"https://commons.wikimedia.org/wiki/File:Infuuszakjes.jpg","license":"Public domain","licenseUrl":"https://creativecommons.org/publicdomain/mark/1.0/","src":"demo/images/fluids.webp","fit":true,"change":"适配尺寸，转为 WebP"},"insulin":{"title":"Inzulín.jpg","author":"Mr Hyde","url":"https://commons.wikimedia.org/wiki/File:Inzul%C3%ADn.jpg","license":"Public domain","licenseUrl":"https://creativecommons.org/publicdomain/mark/1.0/","src":"demo/images/insulin.webp","fit":true,"change":"适配尺寸，转为 WebP"},"ecg":{"title":"LowKECG.JPG","author":"James Heilman, MD","url":"https://commons.wikimedia.org/wiki/File:LowKECG.JPG","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","src":"demo/images/ecg.webp","fit":true,"change":"适配尺寸，转为 WebP"},"acid":{"title":"Blood gas test hariadhi.svg","author":"Hariadhi","url":"https://commons.wikimedia.org/wiki/File:Blood_gas_test_hariadhi.svg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","src":"demo/images/acid.webp","fit":true,"change":"栅格化、适配尺寸，转为 WebP"},"inspection":{"title":"Figure 4 · Abdominal quadrants","author":"Lapum \u0026 Hughes · Toronto Metropolitan University","url":"https://pressbooks.library.torontomu.ca/assessmentnursingmain/chapter/abdomen-inspection/","license":"CC BY-NC 4.0","licenseUrl":"https://creativecommons.org/licenses/by-nc/4.0/","src":"demo/images/inspection.webp","change":"适配尺寸，转为 WebP"},"auscultation":{"title":"Figure 6 · Pattern of auscultation","author":"Lapum \u0026 Hughes · Toronto Metropolitan University","url":"https://pressbooks.library.torontomu.ca/assessmentnursingmain/chapter/abdomen-auscultation/","license":"CC BY-NC 4.0","licenseUrl":"https://creativecommons.org/licenses/by-nc/4.0/","src":"demo/images/auscultation.webp","change":"适配尺寸，转为 WebP"},"percussion":{"title":"Figure 7 · Indirect percussion","author":"Lapum \u0026 Hughes · Toronto Metropolitan University","url":"https://pressbooks.library.torontomu.ca/assessmentnursingmain/chapter/abdomen-percussion/","license":"CC BY-NC 4.0","licenseUrl":"https://creativecommons.org/licenses/by-nc/4.0/","src":"demo/images/percussion.webp","change":"适配尺寸，转为 WebP"},"palpation":{"title":"DSC_2286-1024x678.jpg","author":"British Columbia Institute of Technology","url":"https://wtcs.pressbooks.pub/nursingskills/chapter/12-3-gastrointestinal-and-genitourinary-assessment/","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","src":"demo/images/palpation.webp","change":"适配尺寸，转为 WebP"}},"version":"b24a0655dbea"},{"id":"geography","title":"地理","notice":"按基础地理常用近似值拟答，以所学教材为准。","images":{"rotation":{"src":"demo/geography/rotation.png","title":"The Earth's rotation.svg","author":"Foonarres","url":"https://commons.wikimedia.org/wiki/File:The_Earth%27s_rotation.svg","license":"CC0 1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","change":"采用维基共享资源的 960 像素宽 PNG 渲染图，完整显示。","fit":true},"orbit":{"src":"demo/geography/orbit.jpg","title":"North season.jpg","author":"Tauʻolunga","url":"https://commons.wikimedia.org/wiki/File:North_season.jpg","license":"CC0 1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","change":"采用维基共享资源的 960 像素宽缩略图，完整显示。","fit":true}},"items":[{"title":"地球的两种运动","kind":"拟答","question":"简述地球自转和公转在方向、周期上的异同。","answer":"地球自转和公转的方向都是自西向东。自转周期约为一天，公转周期为一年。","scene":"把台灯当太阳，一边转动地球仪，一边带着它绕灯走，哪一圈用时更长？","cards":[{"label":"绕自己的轴转","image":"rotation","alt":"红色地轴连接南北两极，白色箭头沿纬线向右。","text":"让北极朝上，看白箭头沿球面从西指向东。地球绕地轴转一圈，约用一天。"},{"label":"绕太阳走一圈","image":"orbit","alt":"太阳在中间，红色箭头串起地球在一年中的四个位置，紫色小箭头表示自转。","text":"沿红箭头从三月走到下一年三月，正好绕太阳一圈。它和紫色小箭头都表示自西向东的运动。"}],"note":"从北极上空看，两种运动都呈逆时针方向，别把太阳看起来东升西落的方向写成地球的转向。","memory":"同向西到东，绕轴约一天，绕日整一年。","blanks":[{"text":"自西向东","cue":"两种运动共同的方向是什么？","wrong":["自东向西","自北向南"],"tip":"从北极上空看，两者都是逆时针转动，对应地理方向上的自西向东。"},{"text":"一天","cue":"地球绕地轴转一圈约用多久？","wrong":["一月","一年"],"tip":"自转一圈约需 23.9 小时，约合一天。"},{"text":"一年","cue":"地球沿轨道绕太阳一周用多久？","wrong":["一季","一天"],"tip":"从今年春分到明年春分大约过了 365 天，约合一年。"}],"refs":[{"title":"俄勒冈大学天文学课程 · 地球自转和公转的方向","url":"https://pages.uoregon.edu/imamura/121/lecture-2/annual.html"},{"title":"NASA · 地球的轨道与自转周期","url":"https://science.nasa.gov/earth/facts/"}],"parts":["地球自转和公转的方向都是","。自转周期约为","，公转周期为","。"]}],"version":"15b940eb985d"},{"id":"computing","title":"计算机基础","images":{"cpu":{"src":"demo/computing/von.png","title":"Von Neumann Architecture.svg","author":"Kapooht","url":"https://commons.wikimedia.org/wiki/File:Von_Neumann_Architecture.svg","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","change":"采用维基共享资源的 960 像素宽 PNG 渲染图，完整显示。","fit":true},"ram":{"src":"demo/computing/ram.jpg","title":"RAM-2GB.jpg","author":"Whityya23","url":"https://commons.wikimedia.org/wiki/File:RAM-2GB.jpg","license":"CC0 1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/","change":"采用维基共享资源的 960 像素宽缩略图，完整显示。","fit":true},"pc":{"src":"demo/computing/ibm.jpg","title":"Ibm pc 5150.jpg","author":"Ruben de Rijcke，背景处理 Gwolf","url":"https://commons.wikimedia.org/wiki/File:Ibm_pc_5150.jpg","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","change":"采用维基共享资源的 960 像素宽缩略图，完整显示。","fit":true}},"items":[{"title":"硬件的组成","kind":"原文","page":"样题所附答案","question":"简述计算机硬件的五大组成部分。","answer":"运算器、控制器、存储器、输入设备、输出设备。","scene":"用键盘敲下 2＋3，屏幕显示 5，哪些部件一起完成了这件事？","cards":[{"label":"谁来算，谁指挥","image":"cpu","alt":"中央处理器内有两个粉色方框，控制单元在上，算术逻辑单元在下。","text":"看中央处理器里的两个粉色框。下方的运算器做加法，上方的控制器指挥各部件配合。"},{"label":"程序和数据放哪儿","image":"ram","alt":"桌上并排放着两根绿色内存条，能看见黑色芯片。","text":"看内存条上的黑色芯片。内存属于存储器，可以暂存正在使用的程序和数据。"},{"label":"输入和输出","image":"pc","alt":"一台 IBM 个人电脑，键盘在前，显示器在上。","text":"前面的键盘把数字送进去，是输入设备。上面的显示器把结果呈现出来，是输出设备。"}],"note":"按这道题的分类，中央处理器里要分别答出运算器和控制器，只写“中央处理器”会漏掉这两项的名称。","memory":"算、控、存，三个“器”。进、出，两类“设备”。","blanks":[{"text":"运算器","cue":"哪个部件负责加法和逻辑运算？","wrong":["控制器","存储器"],"tip":"运算器直接对数据做计算，控制器负责协调各部件。"},{"text":"控制器","cue":"哪个部件发出控制信号，协调各部件工作？","wrong":["存储器","运算器"],"tip":"控制器根据指令发出控制信号，让各部件配合。"},{"text":"存储器","cue":"哪类部件负责保存程序和数据？","wrong":["运算器","控制器"],"tip":"存储器用来存放程序和数据，内存就是其中一种。"},{"text":"输入设备","cue":"按键盘把数字送进计算机，键盘属于哪类设备？","wrong":["输出设备","存储设备"],"tip":"以计算机为参照，按键把信息送进来，属于输入。"},{"text":"输出设备","cue":"把结果显示给人看，显示器在这里属于哪类设备？","wrong":["输入设备","存储设备"],"tip":"结果从计算机送给使用者，这一步叫输出。"}],"refs":[{"title":"清华大学出版社 · 《计算机应用基础》第3版，第1.1.5节","url":"https://www.tup.tsinghua.edu.cn/upload/books/yz/085476-01.pdf#page=6"}],"parts":["","、","、","、","、","。"]}],"version":"21df9c66a79c"}]</script>
+  <script>
+(() => {
+'use strict';
+/* js/icons.js */
+// Line icons. The button or adjacent text supplies the accessible name.
+const svg = {
+  prev:'M15 5l-7 7 7 7', next:'M9 5l7 7-7 7', down:'M6 9l6 6 6-6',
+  directory:'M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1',
+  forward:'M4 12h16m-6-6 6 6-6 6',
+  close:'M6 6l12 12M18 6 6 18',
+  book:'M12 6Q8 3 2 5v14q5-2 10 1 5-3 10-1V5q-6-2-10 1v14',
+  cloze:'M4 5h16M4 12h3m4 3h9M4 20h16M11 10v1m9-1v1',
+  keys:'M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8',
+  eye:'M2 12q10-15 20 0-10 15-20 0ZM15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0',
+  hide:'M3 3l18 18M9 5q7-2 13 7l-3 4M15 19Q8 21 2 12l3-4M9 10q-1 6 5 5',
+  lamp:'M9 17q0-2-2-4a7 7 0 1 1 10 0q-2 2-2 4ZM10 21h4M12 17v-6m-2-1 2 2 2-2',
+  mark:'M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z',
+  zoom:'M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6',
+  link:'M10 7l2-2a5 5 0 1 1 7 7l-2 2M14 17l-2 2a5 5 0 1 1-7-7l2-2M8 16l8-8',
+  check:'M4 12l5 5L20 6', reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+  cue:'M4 5h16M4 11h10M4 17h6M20 13l-5 7-1-4-4-1Z',
+  pen:'M4 16 16 4q2-2 4 0t0 4L8 20l-5 1 1-5M14 6l4 4'
+};
+const icon = (id, size = 18, cls = '') => '<svg class="' + cls + '" aria-hidden="true" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="' + svg[id] + '"/></svg>';
+
+/* js/elements.js */
+// Shared DOM helpers. All data-bound strings pass through esc().
+const $ = id => document.getElementById(id);
+const books = JSON.parse($('decks').textContent);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const num = n => String(n).padStart(2, '0');
+const btn = (action, html, cls = 'secondary', more = '') => '<button class="' + cls + '" data-do="' + action + '" ' + more + '>' + html + '</button>';
+const idx = i => 'data-index="' + i + '"';
+const link = (url, label) => '<a href="' + esc(url) + '" rel="noopener noreferrer" target="_blank">' + esc(label) + ' ↗</a>';
+const announce = message => { $('announce').textContent = message; };
+const names = ['图解', '选词填空', '打字默写'];
+const modes = ['book', 'cloze', 'keys'];
+
+/* js/session.js */
+// Per-book progress, safe persistence fallback and direct demo links.
+const storeKey = 'recall-leaf:1:' + books.map(d => d.id + '@' + d.version).join('.');
+const read = () => { try { return JSON.parse(localStorage.getItem(storeKey)) || {}; } catch { return {}; } };
+const progress = read();
+const states = progress.states && typeof progress.states === 'object' ? progress.states : {};
+const validIndex = (n, length) => Number.isInteger(n) && n >= 0 && n < length;
+let bi = validIndex(progress.book, books.length) ? progress.book : 0;
+let qi = validIndex(progress.index, books[bi].items.length) ? progress.index : 0;
+let mode = validIndex(progress.mode, 3) ? progress.mode : 0;
+let hidden = false;
+function routeToQuestion() {
+  const match = /^#(?:([a-z0-9_-]+)\/)?q(\d+)(?:-(read|pick|type))?$/i.exec(location.hash);
+  if (!match) return false;
+  const target = match[1] ? books.findIndex(d => d.id === match[1]) : 0;
+  if (target < 0 || !validIndex(+match[2] - 1, books[target].items.length)) return false;
+  bi = target;
+  qi = +match[2] - 1;
+  mode = Math.max(0, ['read','pick','type'].indexOf(match[3]));
+  hidden = false;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+  return true;
+}
+routeToQuestion();
+const deck = () => books[bi], item = () => deck().items[qi];
+const key = (b = bi, q = qi) => b + '/' + q;
+function state() {
+  const current = states[key()];
+  if (!current || typeof current.draft !== 'string' || !['', 'check', 'reveal'].includes(current.result))
+    states[key()] = {draft:'',result:'',mastered:false};
+  const s = states[key()];
+  if (s.pick && !validAttempt(item(),s.pick)) delete s.pick;
+  return s;
+}
+const answer = () => item().answer.slice((item().prefix || '').length);
+function save() {
+  try { localStorage.setItem(storeKey, JSON.stringify({book:bi,index:qi,mode,states})); }
+  catch { /* In a private viewer the current tab still works. */ }
+}
+
+/* js/common.js */
+// Source labels, memory prompts and intact chunks shared across views.
+const pill = (name, label) => '<span class="eyebrow">' + icon(name) + label + '</span>';
+function origin() {
+  const q = item();
+  const page = Number.isInteger(q.page) ? '第 ' + q.page + ' 页' : q.page;
+  return pill('mark', esc(q.kind) + (page ? '<span>· ' + esc(page) + '</span>' : ''));
+}
+const memory = () => '<div class="memory">' + pill('lamp','记忆提示') + '<p>' + esc(item().memory) + '</p></div>';
+const goBtn = (n, label) => btn('mode', label + icon('forward'), 'primary', idx(n));
+const shift = name => $('study').querySelector('[data-do="' + name + '"]')?.focus({preventScroll:true});
+// Bind punctuation to the term it follows, including when the term is blank.
+function spaced(q, render) {
+  const parts = q.parts.slice();
+  const content = q.blanks.map((b,i) => {
+    const after = (parts[i+1].match(/^[、，。；：！？,.;:!?]+/u) || [''])[0];
+    parts[i+1] = parts[i+1].slice(after.length);
+    return esc(parts[i]) + '<span class="unit">' + render(b,i) + esc(after) + '</span>';
+  }).join('');
+  return '<span class="prefix">' + esc(q.prefix || '') + '</span>' + content + esc(parts.at(-1));
+}
+function copySentence(q) {
+  return q.strict ? esc(q.answer) : spaced(q,b=>esc(b.text));
+}
+
+/* js/navigation.js */
+// Header and active mode rendering.
+function draw(focus = false) {
+  const d = deck(), q = item();
+  document.title = q.title + ' · ' + d.title + ' · BeBayKa';
+  $('subject').textContent = d.title;
+  $('title').textContent = q.title;
+  $('number').textContent = num(qi + 1);
+  $('question').textContent = q.question;
+  $('notice').textContent = d.notice || '';
+  document.querySelector('[data-do=prev]').disabled = qi === 0;
+  document.querySelector('[data-do=next]').disabled = qi === d.items.length - 1;
+  const nav = document.querySelector('[data-do=directory]');
+  nav.innerHTML = icon('directory',17,'list-icon') + num(qi + 1) + '<span class="total">/ ' + num(d.items.length) + '</span>' + icon('down',14);
+  nav.setAttribute('aria-label','题目目录，第 ' + (qi + 1) + ' 题，共 ' + d.items.length + ' 题');
+  $('switch').innerHTML = modes.map((m,i) => btn('mode', icon(m) + names[i], '', idx(i) + ' aria-pressed="' + (mode === i) + '"')).join('');
+  update();
+  if (focus) {
+    window.scrollTo(0,0);
+    $('title').focus({preventScroll:true});
+    announce(q.title + '，' + names[mode]);
+  }
+}
+function update() {
+  $('study').innerHTML = [readPage, pickPage, typePage][mode]();
+  if (mode === 2) $('draft').value = state().draft;
+  save();
+}
+function go(index, book = bi) {
+  if (!validIndex(index,books[book].items.length)) return;
+  bi = book; qi = index; hidden = false;
+  if ($('modal').open) $('modal').close();
+  draw(true);
+}
+
+/* js/explain.js */
+// Picture grid and coverable study text.
+function visual(c,img) {
+  if (!c.view) return '<img alt="' + esc(c.alt) + '" src="' + esc(img.src) + '">';
+  const [x,y,w,h,width,height] = c.view;
+  return '<svg role="img" aria-label="' + esc(c.alt) + '" width="100%" height="100%" viewBox="0 0 ' + w + ' ' + h + '">' +
+    '<svg width="' + w + '" height="' + h + '" overflow="hidden"><image width="' + width + '" height="' + height +
+    '" x="-' + x + '" y="-' + y + '" href="' + esc(img.src) + '"/></svg></svg>';
+}
+function readPage() {
+  const q = item(), count = q.cards.length;
+  const grid = count === 1 ? 'solo' : count === 2 ? 'pair' : count === 3 ? 'three' : '';
+  const images = q.cards.map((c, i) => {
+    const img = deck().images[c.image];
+    const photo = img ? btn('zoom',visual(c,img) + '<span class="zoom">' + icon('zoom',15) + '</span>', 'picture' + (img.fit ? ' fit' : ''), idx(i) + ' aria-label="放大图片，' + esc(c.alt) + '" aria-haspopup="dialog"') : '';
+    return '<figure class="' + (img ? '' : 'textonly') + '">' + photo + '<figcaption><h3 class="label"><b>' + num(i + 1) + '</b>' + esc(c.label) + '</h3><p>' + esc(c.text) + '</p></figcaption></figure>';
+  }).join('');
+  const left = '<div class="left"><p class="scene">' + esc(q.scene) + '</p><div class="figures ' + grid + '">' + images + '</div><div class="note">' + icon('lamp',19) + '<p>' + esc(q.note) + '</p></div></div>';
+  const toggle = btn('hide',icon(hidden ? 'eye' : 'hide',19), 'icon-btn','aria-label="' + (hidden ? '显示' : '遮住') + '答案和提示"');
+  const copy = hidden ? btn('hide','点一下，核对原句','reveal') : '<p class="copy">' + copySentence(q) + '</p>' + memory();
+  return '<div class="spread">' + left + '<aside class="right leaf"><div class="bar">' + origin() + toggle + '</div>' + copy + goBtn(1,'开始填空') + '</aside></div>';
+}
+
+/* js/choice-engine.js */
+// Pure quiz transitions. No DOM access or storage reads.
+// An option order lives with the attempt, even after a refresh.
+function shuffled(values) {
+  const a = values.slice();
+  for (let i=a.length-1; i>0; i--) {
+    const j = Math.floor(Math.random() * (i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function createAttempt(q) {
+  const n = q.blanks.length;
+  let last = -1;
+  const order = q.blanks.map(b => {
+    const candidates = shuffled(b.wrong);
+    let k = Math.floor(Math.random() * (candidates.length + 1));
+    if (k === last) k = (k + 1 + Math.floor(Math.random() * candidates.length)) % (candidates.length+1);
+    last = k; candidates.splice(k,0,b.text);
+    return candidates;
+  });
+  return {order, at:0, picks:Array(n).fill(''), missed:Array(n).fill(false), complete:false};
+}
+function advanceAttempt(q,a) {
+  const n = a.picks.length;
+  for (let offset = 1; offset <= n; offset++) {
+    const i = (a.at + offset) % n;
+    if (a.picks[i] !== q.blanks[i].text) { a.at = i; return; }
+  }
+  a.complete = true;
+}
+
+function answerSlot(q, attempt, choice) {
+  const at = attempt.at;
+  if (attempt.complete || !Number.isInteger(choice) || choice<0 || choice>=attempt.order[at].length) return null;
+  attempt.picks[at] = attempt.order[at][choice];
+  const correct = attempt.picks[at] === q.blanks[at].text;
+  if (correct) advanceAttempt(q,attempt);
+  else attempt.missed[at] = true;
+  return correct;
+}
+
+function missedOnly(q, old) {
+  const fresh = createAttempt(q);
+  fresh.at = Math.max(0,old.missed.indexOf(true));
+  fresh.picks = old.picks.map((p,j) => old.missed[j] ? '' : p);
+  return fresh;
+}
+function validAttempt(q,a) {
+  if (!Number.isInteger(a.at) || a.at < 0 || a.at >= q.blanks.length) return false;
+  if (![a.picks,a.order,a.missed].every(list=>Array.isArray(list) && list.length === q.blanks.length)) return false;
+  return q.blanks.every((b,i) => {
+    const options = a.order[i];
+    return Array.isArray(options) && options.length === b.wrong.length+1 &&
+      [b.text,...b.wrong].every(s=>options.includes(s)) &&
+      (a.picks[i] === '' || options.includes(a.picks[i])) &&
+      (!a.complete || a.picks[i] === b.text) && typeof a.missed[i]==='boolean';
+  });
+}
+
+/* js/cloze.js */
+// Active gap, options, immediate feedback and retry UI.
+const quiz = () => state().pick ||= createAttempt(item());
+const solved = (i,a) => a.picks[i] === item().blanks[i].text;
+const dot = (i,a) => '<span class="' + (solved(i,a) ? 'done' : a.picks[i] ? 'miss' : '') + '"></span>';
+function pickPage() {
+  const q = item(), a = quiz(), at = a.at, blank = q.blanks[at], size = q.blanks.length;
+  const count = q.blanks.filter((_,i) => solved(i,a)).length;
+  const sentence = spaced(q, (b,i) => {
+    const selected = a.picks[i], active = i === at && !a.complete;
+    const cls = 'slot' + (active ? ' active' : '') + (!selected ? '' : solved(i,a) ? ' filled' : ' invalid');
+    const text = selected ? esc(selected) + icon(solved(i,a) ? 'check' : 'close',14) : '<small>' + num(i+1) + '</small>';
+    return btn('slot',text,cls,idx(i) + ' aria-pressed="' + active + '" aria-label="第 ' + (i+1) + ' 空，' + esc(selected || '待选择') + '"');
+  });
+  const startOver = btn('resetPick', icon('reset',16) + '重练','subtle');
+  const progressBar = '<div class="pager"><div class="dots" aria-hidden="true">' + q.blanks.map((b,i) => dot(i,a)).join('') + '</div><span class="support" style="margin:0">已填对 ' + count + ' / ' + size + '</span></div>';
+  const left = '<div class="left work"><div class="status">' + origin() + startOver + '</div><div class="blanked">' + sentence + '</div>' + progressBar + '</div>';
+  const mistakes = a.missed.filter(Boolean).length;
+  let right;
+  if (a.complete) {
+    right = pill('check','全部填对') + '<p class="cue">' + (mistakes ? '有 ' + mistakes + ' 处经过纠正，再回想一遍。' : size + ' 个空，全部一次选对。') + '</p>' + memory() +
+      (mistakes ? '<div class="action">' + btn('retryMissed','只练错空','subtle') + '</div>' : '') + goBtn(2,'开始默写');
+  } else {
+    const picked = a.picks[at];
+    const choices = a.order[at].map((choice,i) => {
+      const good = picked && choice === blank.text, bad = picked === choice && !good;
+      return btn('choose', '<b>' + 'ABCD'[i] + '</b>' + esc(choice) + (good ? icon('check') : bad ? icon('close') : ''), 'choice' + (good ? ' right-choice' : bad ? ' wrong-choice' : ''),idx(i) + ' aria-pressed="' + (picked === choice) + '"');
+    }).join('');
+    const response = picked ? '<p class="tip">' + (solved(at,a) ? '' : '<strong>选「' + esc(blank.text) + '」。</strong>') + esc(blank.tip) + '</p>' : '';
+    right = pill('cloze','第 ' + (at+1) + ' 空 <span>/ ' + size + '</span>') + '<h2 class="cue">' + esc(blank.cue) + '</h2><div class="choices">' + choices + '</div>' + response;
+    if (solved(at,a)) right += btn('skip', (count===size ? '查看结果' : '下一空') + icon('forward'),'primary');
+  }
+  return '<div class="spread" id="picking">' + left + '<aside class="right leaf">' + right + '</aside></div>';
+}
+function selectChoice(i, keyboard) {
+  const a = quiz();
+  const ok = answerSlot(item(),a,i);
+  if (ok === null) return;
+  update();
+  const next = item().blanks[a.at];
+  announce(!ok ? '再想想。' + next.tip : a.complete ? '全部填对' : '正确。第 ' + (a.at+1) + ' 空，' + next.cue);
+  if (keyboard) shift(a.complete ? 'mode' : 'choose');
+  if (a.complete) $('picking').scrollIntoView({block:'nearest'});
+}
+
+/* js/text-engine.js */
+// Normalization, optional prefix, exact mode and bounded character diff.
+// Ignore spacing and ordinary sentence separators. Preserve case, signs,
+// decimal points, ratios, exponents and units in quantitative subjects.
+function characters(input,strict=false) {
+  const raw = Array.from(strict ? input : input.normalize('NFC'));
+  const chars = raw.map(c => strict ? c : c.replace(/[！-～]/, v=>String.fromCharCode(v.charCodeAt(0)-65248)));
+  return chars.map((c,i) => {
+    let keep=true;
+    if (!strict) {
+      if (/\s/u.test(c)) keep=false;
+      else if (/[、。;,]/.test(c)) keep=!/[、。]/.test(c) && /\d/.test(chars[i-1]) && /\d/.test(chars[i+1]);
+      else if (c==='.') keep=/[0-9a-zA-Z]/.test(chars[i+1]||'');
+    }
+    return {raw:raw[i], token:c, keep};
+  });
+}
+function tokenize(input,strict=false) {
+  return characters(input,strict).filter(c=>c.keep).map(c=>c.token);
+}
+function stripPrefix(q,draft) {
+  const prefix = q.prefix || '';
+  let text = q.strict ? draft : draft.trim();
+  if (prefix && (q.strict ? text.startsWith(prefix) : text.replace(/:/g,'：').startsWith(prefix.replace(/:/g,'：')))) text = text.slice(prefix.length);
+  return text;
+}
+
+function gradeText(q,draft) {
+  const expected = q.answer.slice((q.prefix||'').length);
+  return tokenize(stripPrefix(q,draft),q.strict).join('') === tokenize(expected,q.strict).join('');
+}
+
+function diffRuns(expected, typed, strict=false) {
+  const a = tokenize(expected,strict), b = tokenize(typed,strict);
+  if (a.length * b.length > 600000 || a.length > 2000 || b.length > 2000) return [];
+  const dp = Array.from({length:a.length+1}, () => new Uint16Array(b.length+1));
+  for (let i=a.length-1; i>=0; i--) for (let j=b.length-1; j>=0; j--)
+    dp[i][j] = a[i] === b[j] ? 1+dp[i+1][j+1] : Math.max(dp[i+1][j], dp[i][j+1]);
+  let i=0, j=0;
+  const runs=[];
+  function push(kind,c) {
+    if (runs.length && runs[runs.length-1].kind===kind) runs[runs.length-1].text+=c;
+    else runs.push({kind,text:c});
+  }
+  while (i<a.length || j<b.length) {
+    if (i<a.length && a[i] === b[j]) { push('same',a[i++]); j++; }
+    else if (j<b.length && (i===a.length || dp[i][j+1] >= dp[i+1][j])) push('extra',b[j++]);
+    else push('missing',a[i++]);
+  }
+  return runs;
+}
+
+/* js/typing.js */
+// Draft, reveal, corrections and word-by-word feedback.
+const entered = () => stripPrefix(item(),state().draft);
+const same = () => gradeText(item(),state().draft);
+const tokens = input => tokenize(input,item().strict);
+function diff(expected,typed) {
+  const strict=item().strict, stream=characters(expected,strict);
+  const runs=diffRuns(expected,typed,strict);
+  let index=0;
+  function separators() {
+    let out='';
+    while(index<stream.length && !stream[index].keep) out+=stream[index++].raw;
+    return esc(out);
+  }
+  if (!runs.length) return '';
+  return runs.map(run=>{
+    const before=separators();
+    if (run.kind==='extra') return before+'<del>'+esc(run.text)+'</del>';
+    const text=Array.from(run.text,()=>separators()+esc(stream[index++].raw)).join('');
+    return before+(run.kind==='missing'?'<mark>'+text+'</mark>':text);
+  }).join('')+separators();
+}
+function typePage() {
+  const q = item(), s = state(), comparing = s.result === 'check', show = s.result !== '';
+  const right = comparing && same(), explanation = '可省略题签。';
+  const field = '<label for="draft" class="status"><strong>凭记忆写下完整答案</strong><span id="length">' + Array.from(s.draft).length + ' 字</span></label>' +
+    '<textarea id="draft" rows="4" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="off" aria-describedby="rules" placeholder="' + esc(q.prefix || '从第一个要点开始写…') + '"></textarea>';
+  const tools = '<div class="tools"><small class="shortcut">Ctrl / ⌘ + Enter 核对</small><div class="buttons">' +
+    btn('reveal', show ? '收起答案' : '看答案','secondary') + btn('compare','核对答案' + icon('check'),'primary',s.draft.trim() ? '' : 'disabled') + '</div></div>';
+  const rules = '<p class="support" id="rules">' + (q.prefix ? explanation : '') + (q.strict ? '严格逐字核对，保留空白和标点。' : '忽略空格和常用句读，保留大小写、数字和运算符。') + '结果仅供自查。</p>';
+  let feedback = '', panel = '';
+  if (comparing) {
+    const result = diff(answer(), entered());
+    feedback = '<div class="feedback"><p class="result' + (right ? '' : ' warn') + '">' +
+      (right ? '与答案一致，可以换下一题了。' : result ? '底色标出漏写的字，删除线标出多写的字。' : '与答案有差异，请逐句对照。') +
+      '</p>' + (!right && result ? '<p class="corrective">' + result + '</p>' : '') + '</div>';
+  }
+  if (show) {
+    panel = origin() + '<p class="copy">' + copySentence(q) + '</p>';
+    if (comparing && !right) {
+      const input = tokens(entered()).join('');
+      panel += '<p class="support">逐项查漏，顺序与用字请看原句。</p><ul class="checklist">' + q.blanks.map(b => {
+        const found = input.includes(tokens(b.text).join(''));
+        return '<li class="' + (found ? '' : 'missing') + '">' + icon(found ? 'check' : 'close',16) + '<span>' + esc(b.text) + '</span><span class="sr">' + (found ? '已出现' : '未完整出现') + '</span></li>';
+      }).join('') + '</ul>';
+    }
+    panel += '<div class="action">' + btn('rewrite',icon('reset',16) + '重写','subtle') +
+      (qi+1<deck().items.length ? btn('next','下一题' + icon('forward'),'primary') : btn('directory','题目目录','primary')) + '</div>';
+  } else {
+    panel = pill('pen','默写提示') + '<h2 class="cue">回想填空里的 ' + q.blanks.length + ' 处关键词。</h2>' +
+      '<p class="plain">先试着写全。卡住时，看看下面的提示。</p>' +
+      (s.hint ? '<div style="margin-top:18px">' + memory() + '</div>' : '') +
+      btn('hint', s.hint ? '收起提示' : icon('lamp',17)+'给我一点提示','secondary','style="margin-top:20px"');
+  }
+  return '<div class="spread" id="typing"><div class="left work">' + field + tools + feedback + rules + '</div><aside class="right leaf">' + panel + '</aside></div>';
+}
+function checkText() {
+  if (!state().draft.trim()) { $('draft').focus(); return; }
+  state().result = 'check';
+  state().mastered = same();
+  update();
+  announce(state().mastered ? '与答案一致' : '有差异，请对照答案');
+  document.querySelector('.feedback').scrollIntoView({block:'nearest'});
+}
+
+/* js/dialogs.js */
+// Native modal for changing books, reading sources and zooming.
+function credit(img) {
+  return '<div class="credit">' + link(img.url,img.title) + ' · ' + esc(img.author) + ' · ' + link(img.licenseUrl,img.license) +
+    (img.change ? ' · ' + esc(img.change) : '') + '</div>';
+}
+function openDialog(title, body, cl = '') {
+  $('modalTitle').textContent = title;
+  $('modal').className = cl;
+  $('modalBody').innerHTML = body;
+  if (!$('modal').open) $('modal').showModal();
+  $('modalBody').scrollTop = 0;
+}
+function sources() {
+  const q = item();
+  const refs = q.refs.map(s => '<li>' + link(s.url,s.title) + '</li>').join('');
+  const images = [...new Set(q.cards.filter(c=>c.image).map(c=>c.image))].map(k =>
+    '<li>' + q.cards.filter(c=>c.image===k).map(c=>esc(c.label)).join(' · ') + credit(deck().images[k]) + '</li>').join('');
+  openDialog('资料来源','<div class="refs">' + origin() + '<h3>讲解参考</h3><ul>' + refs + '</ul>' +
+    (images ? '<h3>图片出处与授权</h3><ul>' + images + '</ul>' : '') + '<p class="support">外部资料需联网打开。' + esc(deck().notice || '') + '</p></div>');
+}
+function directory(k = bi) {
+  const selector = books.length === 1 ? '' : '<select class="bookselect" id="bookList" aria-label="切换科目">' +
+    books.map((b,i) => '<option value="' + i + '" ' + (i === k ? 'selected' : '') + '>' + esc(b.title) + '</option>').join('') + '</select>';
+  const buttons = books[k].items.map((q,i) => {
+    const s = states[key(k,i)] || {}, current = bi === k && qi === i;
+    const done = s.mastered ? '默写一致' : s.pick?.complete ? '已填对' : (Array.isArray(s.pick?.picks) && s.pick.picks.some(Boolean)) || s.draft ? '练习中' : '';
+    return btn('open','<small>' + num(i+1) + '</small><span>' + esc(q.title) + '</span><b>' + done + '</b>' + icon(current ? 'book' : 'next',16),
+      'directory-btn' + (current ? ' current' : ''),idx(i) + ' data-book="' + k + '"' + (current ? ' aria-current="true"' : ''));
+  }).join('');
+  openDialog('题目目录',selector + buttons);
+  if (k === bi && books[k].items.length > 10) document.querySelector('.directory-btn.current')?.scrollIntoView({block:'nearest'});
+}
+function zoom(i) {
+  const c = item().cards[i], img = deck().images[c.image];
+  openDialog(c.label,'<figure><img src="' + esc(img.src) + '" alt="' + esc(c.alt) + '"><figcaption>' + esc(c.text) + '</figcaption></figure>' + credit(img),'zoomed');
+}
+
+/* js/controller.js */
+// All gesture and shortcut bindings. Do not intercept IME composition.
+function act(action, i, button, keyboard) {
+  switch (action) {
+    case 'next': return go(qi+1);
+    case 'prev': return go(qi-1);
+    case 'mode': mode=i; hidden=false; draw(true); break;
+    case 'sources': sources(); break;
+    case 'directory': directory(); break;
+    case 'open': go(i,+button.dataset.book); break;
+    case 'zoom': zoom(i); break;
+    case 'close': $('modal').close(); break;
+    case 'hide': hidden=!hidden; update(); shift('hide'); break;
+    case 'slot': quiz().at=i; quiz().complete=false; update(); shift('choose');
+      document.querySelector('#picking .right').scrollIntoView({block:'nearest'}); break;
+    case 'choose': selectChoice(i,keyboard); break;
+    case 'skip': advanceAttempt(item(),quiz()); update(); shift(quiz().complete?'mode':'choose'); break;
+    case 'resetPick': state().pick=createAttempt(item()); update(); shift('choose'); break;
+    case 'retryMissed': {
+      state().pick = missedOnly(item(),quiz()); update(); shift('choose'); break;
+    }
+    case 'hint': state().hint=!state().hint; update(); shift('hint'); break;
+    case 'reveal': state().result=state().result?'':'reveal'; update();
+      if (state().result) document.querySelector('#typing .right').scrollIntoView({block:'nearest'});
+      else $('draft').focus(); break;
+    case 'compare': checkText(); break;
+    case 'rewrite': Object.assign(state(), {result:'',draft:'',hint:false,mastered:false}); update(); $('draft').focus(); break;
+  }
+}
+document.addEventListener('click',e => {
+  const button = e.target.closest('button[data-do]');
+  if (button && !button.disabled) act(button.dataset.do,+button.dataset.index,button,e.detail===0);
+  if (e.target === $('modal')) {
+    const r = $('modal').getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $('modal').close();
+  }
+});
+document.addEventListener('change',e => {
+  if (e.target.id === 'bookList') { directory(+e.target.value); $('bookList').focus(); }
+});
+document.addEventListener('input',e => {
+  if (e.target.id !== 'draft') return;
+  const s = state(); s.draft = e.target.value; s.mastered = false;
+  $('length').textContent = Array.from(s.draft).length + ' 字';
+  document.querySelector('[data-do=compare]').disabled = !s.draft.trim();
+  if (s.result === 'check') {
+    s.result = 'reveal';
+    document.querySelector('.feedback')?.remove();
+    document.querySelector('.checklist')?.remove();
+    document.querySelector('#typing aside .support')?.remove();
+  }
+  save();
+});
+document.addEventListener('keydown',e => {
+  if (e.isComposing || e.keyCode === 229 || e.repeat || $('modal').open) return;
+  if (e.target.id === 'draft') {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); checkText(); }
+    return;
+  }
+  if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(qi+(e.key==='ArrowRight'?1:-1)); }
+  if (mode === 1 && /^[1-4a-d]$/i.test(e.key)) selectChoice(+e.key ? +e.key-1 : 'abcd'.indexOf(e.key.toLowerCase()),true);
+});
+for (const id of ['prev','next','close']) document.querySelector('[data-do='+id+']').innerHTML = icon(id,20);
+document.querySelector('[data-do=sources]').innerHTML = icon('link',15)+'资料与图源';
+draw();
+
+window.addEventListener('hashchange',()=>{if(routeToQuestion())draw(true);});
+})();
+</script>
+</body>
+</html>

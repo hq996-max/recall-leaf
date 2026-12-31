@@ -1,0 +1,91 @@
+{
+  "id": "geography",
+  "title": "地理",
+  "notice": "按基础地理常用近似值拟答，以所学教材为准。",
+  "images": {
+    "rotation": {
+      "src": "rotation.png",
+      "title": "The Earth's rotation.svg",
+      "author": "Foonarres",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Earth%27s_rotation.svg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "change": "采用维基共享资源的 960 像素宽 PNG 渲染图，完整显示。",
+      "fit": true
+    },
+    "orbit": {
+      "src": "orbit.jpg",
+      "title": "North season.jpg",
+      "author": "Tauʻolunga",
+      "url": "https://commons.wikimedia.org/wiki/File:North_season.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "change": "采用维基共享资源的 960 像素宽缩略图，完整显示。",
+      "fit": true
+    }
+  },
+  "items": [
+    {
+      "title": "地球的两种运动",
+      "kind": "拟答",
+      "question": "简述地球自转和公转在方向、周期上的异同。",
+      "answer": "地球自转和公转的方向都是自西向东。自转周期约为一天，公转周期为一年。",
+      "scene": "把台灯当太阳，一边转动地球仪，一边带着它绕灯走，哪一圈用时更长？",
+      "cards": [
+        {
+          "label": "绕自己的轴转",
+          "image": "rotation",
+          "alt": "红色地轴连接南北两极，白色箭头沿纬线向右。",
+          "text": "让北极朝上，看白箭头沿球面从西指向东。地球绕地轴转一圈，约用一天。"
+        },
+        {
+          "label": "绕太阳走一圈",
+          "image": "orbit",
+          "alt": "太阳在中间，红色箭头串起地球在一年中的四个位置，紫色小箭头表示自转。",
+          "text": "沿红箭头从三月走到下一年三月，正好绕太阳一圈。它和紫色小箭头都表示自西向东的运动。"
+        }
+      ],
+      "note": "从北极上空看，两种运动都呈逆时针方向，别把太阳看起来东升西落的方向写成地球的转向。",
+      "memory": "同向西到东，绕轴约一天，绕日整一年。",
+      "blanks": [
+        {
+          "text": "自西向东",
+          "cue": "两种运动共同的方向是什么？",
+          "wrong": [
+            "自东向西",
+            "自北向南"
+          ],
+          "tip": "从北极上空看，两者都是逆时针转动，对应地理方向上的自西向东。"
+        },
+        {
+          "text": "一天",
+          "cue": "地球绕地轴转一圈约用多久？",
+          "wrong": [
+            "一月",
+            "一年"
+          ],
+          "tip": "自转一圈约需 23.9 小时，约合一天。"
+        },
+        {
+          "text": "一年",
+          "cue": "地球沿轨道绕太阳一周用多久？",
+          "wrong": [
+            "一季",
+            "一天"
+          ],
+          "tip": "从今年春分到明年春分大约过了 365 天，约合一年。"
+        }
+      ],
+      "refs": [
+        {
+          "title": "俄勒冈大学天文学课程 · 地球自转和公转的方向",
+          "url": "https://pages.uoregon.edu/imamura/121/lecture-2/annual.html"
+        },
+        {
+          "title": "NASA · 地球的轨道与自转周期",
+          "url": "https://science.nasa.gov/earth/facts/"
+        }
+      ]
+    }
+  ]
+}

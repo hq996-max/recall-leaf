@@ -1,0 +1,13 @@
+textarea {display:block;width:100%;min-height:200px;resize:vertical;border:1px solid #c4cfc2;border-radius:12px;padding:17px 19px;line-height:2.15;letter-spacing:.03em;font-size:19px;background:repeating-linear-gradient(transparent 0 calc(2.15em - 1px),#e8eae1 calc(2.15em - 1px) 2.15em) #fffefa;background-position:0 14px;caret-color:var(--teal);margin:12px 0}
+textarea::placeholder {color:#788078;font-size:16px}
+.tools {align-items:center;flex-wrap:wrap}
+.tools small,.support,.shortcut {font-size:13px;color:var(--muted)}
+.support {margin-top:14px}
+#typing .right .copy {font-size:19px}
+#typing .plain {font-size:16px;line-height:1.85;margin-top:9px}
+.feedback {margin-top:16px}
+.feedback .subtle {margin-top:8px}
+.checklist {list-style:none;padding:0;margin-top:14px}
+.checklist li {display:flex;gap:9px;padding:8px 0;border-top:1px solid #cddccd;line-height:1.65;font-size:15px;color:var(--teal)}
+.checklist .missing {color:var(--rust)}
+.checklist svg {flex:none;margin-top:4px}

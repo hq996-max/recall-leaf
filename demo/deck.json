@@ -1,0 +1,1206 @@
+{
+  "id": "clinical-basics",
+  "title": "临床医学概论",
+  "notice": "仅供考试复习，临床处置请遵循专业指导。",
+  "items": [
+    {
+      "page": 5,
+      "title": "分娩的四大因素",
+      "question": "简述决定分娩的因素。",
+      "answer": "分娩因素：产力、产道、胎儿、精神心理。",
+      "prefix": "分娩因素：",
+      "kind": "原文",
+      "scene": "宝宝要出生，谁在推、经过哪儿、谁要通过？最后别漏掉妈妈的感受。",
+      "note": "这题问影响分娩的条件。遇到“产程”两个字，才按时间写三个阶段。",
+      "memory": "力、道、儿、心。",
+      "cards": [
+        {
+          "label": "产力",
+          "text": "子宫收缩提供主要推力。把宫缩想成一阵阵向前推的力量。",
+          "image": "contraction",
+          "alt": "宫缩、宫颈受压与激素反馈的循环图"
+        },
+        {
+          "label": "产道",
+          "text": "先看骨盆围成的通道。除了骨头，宫颈、阴道等软组织也参与。",
+          "image": "pelvis",
+          "alt": "骨盆示意图，中央是可供通过的空间"
+        },
+        {
+          "label": "胎儿",
+          "text": "看胎头和骨盆的相对位置。宝宝的大小、朝向都会影响通过。",
+          "image": "position",
+          "alt": "胎儿在母体内的姿势及胎头和骨盆的位置"
+        },
+        {
+          "label": "精神心理",
+          "text": "产妇可能紧张或害怕。想到助产人员的交流和安抚，就能补上这点。",
+          "image": "midwife",
+          "alt": "助产人员为孕妇做产前检查的场景"
+        }
+      ],
+      "blanks": [
+        {
+          "text": "产力",
+          "cue": "宫缩提供的推动力量，统称什么？",
+          "wrong": [
+            "产程",
+            "产势"
+          ],
+          "tip": "力量回答“靠什么推”，产程说的是经过哪一阶段。"
+        },
+        {
+          "text": "产道",
+          "cue": "骨性和软性两部分合起来叫什么？",
+          "wrong": [
+            "骨盆",
+            "宫颈"
+          ],
+          "tip": "骨盆和宫颈只各占一部分，要写通道的总称。"
+        },
+        {
+          "text": "胎儿",
+          "cue": "大小、胎位和姿势共同描述谁？",
+          "wrong": [
+            "胎位",
+            "胎头"
+          ],
+          "tip": "题目要的是整个对象，胎位和胎头只描述其中一面。"
+        },
+        {
+          "text": "精神心理",
+          "cue": "紧张、恐惧归入原文哪一类因素？",
+          "wrong": [
+            "精神状态",
+            "心理压力"
+          ],
+          "tip": "按原句写出“精神”和“心理”两部分，别把它缩成一种情绪。"
+        }
+      ],
+      "refs": [
+        {
+          "title": "OpenStax · 影响分娩过程的因素",
+          "url": "https://openstax.org/books/maternal-newborn-nursing/pages/15-1-factors-influencing-the-process-of-labor-and-birth"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "title": "肺炎的治疗",
+      "question": "简述肺炎的治疗原则。",
+      "answer": "肺炎治疗：抗感染、对症支持、防治并发症。",
+      "prefix": "肺炎治疗：",
+      "kind": "原文",
+      "scene": "肺部发生感染，患者又有发热、缺氧。治疗要同时顾到哪三件事？",
+      "note": "只写“退热、吸氧”容易漏项，它们都属于对症支持。再补上针对病因和防治并发症。",
+      "memory": "治病因 → 稳症状 → 防恶化。",
+      "cards": [
+        {
+          "label": "抗感染",
+          "text": "图中是肺炎链球菌。要针对病因选治疗，病原不同，用药也会不同。",
+          "image": "pneumococcus",
+          "alt": "显微镜下的肺炎链球菌"
+        },
+        {
+          "label": "对症支持",
+          "text": "图中是鼻导管。缺氧时由医护人员评估是否给氧，帮助维持呼吸。",
+          "image": "oxygen",
+          "alt": "鼻导管给氧示范"
+        },
+        {
+          "label": "防治并发症",
+          "text": "病情加重可能出现呼吸衰竭。要早识别、及时处理。",
+          "image": "ventilator",
+          "alt": "严重呼吸功能障碍可能用到的呼吸机"
+        }
+      ],
+      "blanks": [
+        {
+          "text": "抗感染",
+          "cue": "直接针对引起肺炎的病原体，原文用哪个总称？",
+          "wrong": [
+            "抗炎症",
+            "抗细菌"
+          ],
+          "tip": "病原体可能有多种，只写细菌会缩小范围。"
+        },
+        {
+          "text": "对症支持",
+          "cue": "缓解发热、缺氧并维持身体功能，原文怎样概括？",
+          "wrong": [
+            "对因治疗",
+            "呼吸支持"
+          ],
+          "tip": "呼吸支持只覆盖一部分，要兼顾缓解症状和维持功能。"
+        },
+        {
+          "text": "防治并发症",
+          "cue": "原句要求对可能出现的新问题，预防和处理都写到。",
+          "wrong": [
+            "预防并发症",
+            "治疗并发症"
+          ],
+          "tip": "“防治”同时包括事前预防和发生后的治疗。"
+        }
+      ],
+      "refs": [
+        {
+          "title": "美国国立心肺血液研究所 · 肺炎治疗",
+          "url": "https://www.nhlbi.nih.gov/health/pneumonia/treatment"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "title": "早孕诊断",
+      "question": "简述早期妊娠的诊断方法。",
+      "answer": "早孕诊断：停经、早孕反应、妇检、血或尿hCG、超声检查。",
+      "prefix": "早孕诊断：",
+      "kind": "原文",
+      "scene": "月经没来，又有恶心。先问病史、看反应、做妇科检查，再用哪两项检查确认？",
+      "note": "停经、恶心都只是线索。妇检观察身体变化，hCG 看激素，超声看位置，三者各回答一个问题。",
+      "memory": "停、反、妇，查激素、做超声。",
+      "cards": [
+        {
+          "label": "血或尿 hCG",
+          "text": "图中是尿妊娠试纸。它查的是人绒毛膜促性腺激素，血液也能检测。",
+          "image": "test",
+          "alt": "两道显色线的尿妊娠试纸示例"
+        },
+        {
+          "label": "超声检查",
+          "text": "看图中标出的孕囊、卵黄囊和胚胎。超声能帮助判断孕囊的位置与发育。",
+          "image": "ultrasound",
+          "alt": "着色标出孕囊、卵黄囊和胚胎的早孕超声图"
+        }
+      ],
+      "blanks": [
+        {
+          "text": "停经",
+          "cue": "月经到期没有来，原文用哪两个字？",
+          "wrong": [
+            "闭经",
+            "绝经"
+          ],
+          "tip": "这题按早孕病史的原词写“停经”。"
+        },
+        {
+          "text": "早孕反应",
+          "cue": "把怀孕早期恶心、呕吐等表现合在一起，原文叫什么？",
+          "wrong": [
+            "妊娠剧吐",
+            "妊娠反应"
+          ],
+          "tip": "要点含“早”字，剧吐是更严重的情况。"
+        },
+        {
+          "text": "妇检",
+          "cue": "由医生检查生殖器官的变化，原文简写为？",
+          "wrong": [
+            "宫检",
+            "产检"
+          ],
+          "tip": "本句用“妇检”指妇科检查，产检的范围更广。"
+        },
+        {
+          "text": "血或尿hCG",
+          "cue": "能从两种标本中检测的妊娠相关激素，原句怎样写？",
+          "wrong": [
+            "血或尿LH",
+            "血或尿FSH"
+          ],
+          "tip": "记住小写 h、大写 CG。LH 和 FSH 是另外两种激素。"
+        },
+        {
+          "text": "超声检查",
+          "cue": "哪种影像检查能帮助确认孕囊的位置？",
+          "wrong": [
+            "宫腔镜检查",
+            "胎心监护"
+          ],
+          "tip": "超声能观察孕囊。胎心监护回答的是另一个问题。"
+        }
+      ],
+      "refs": [
+        {
+          "title": "MedlinePlus · 妊娠试验与 hCG",
+          "url": "https://medlineplus.gov/lab-tests/pregnancy-test/"
+        },
+        {
+          "title": "MSD 诊疗手册 · 孕期评估",
+          "url": "https://www.msdmanuals.com/professional/gynecology-and-obstetrics/approach-to-the-pregnant-woman-and-prenatal-care/evaluation-of-the-obstetric-patient"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "title": "高血压靶损害",
+      "question": "简述高血压的靶器官损害。",
+      "answer": "高血压靶损害：左室肥厚、卒中、蛋白尿、视网膜病变、动脉硬化。",
+      "prefix": "高血压靶损害：",
+      "kind": "原文",
+      "scene": "长期高血压会影响哪些部位？先在心里走一遍心、脑、肾、眼，再补血管。",
+      "note": "别只写五个器官。题目问的是“损害”，每想到一个部位，就把它对应的改变写出来。",
+      "memory": "心、脑、肾、眼、血管。",
+      "cards": [
+        {
+          "label": "心脏 · 左室肥厚",
+          "text": "左心室顶着更高压力把血送出去，心肌可能逐渐变厚。",
+          "image": "heart",
+          "alt": "左心室肌壁增厚的横断面图"
+        },
+        {
+          "label": "脑 · 卒中",
+          "text": "脑血管堵塞或破裂都可能引发卒中。图中展示的是缺血性卒中。",
+          "image": "stroke",
+          "alt": "缺血性卒中的血管阻塞示意"
+        },
+        {
+          "label": "肾 · 蛋白尿",
+          "text": "肾脏的过滤结构受损，蛋白质可能漏入尿液，尿检能发现。",
+          "image": "urine",
+          "alt": "用于实验室检测的尿液标本杯"
+        },
+        {
+          "label": "眼和血管",
+          "text": "眼底小血管受损可见视网膜病变。最后再补全身的动脉硬化。",
+          "image": "retina",
+          "alt": "高血压相关视网膜病变的眼底照片"
+        }
+      ],
+      "blanks": [
+        {
+          "text": "左室肥厚",
+          "cue": "把血泵到全身的心室，长期负荷增加后肌壁会怎样？",
+          "wrong": [
+            "右室肥厚",
+            "左房肥厚"
+          ],
+          "tip": "体循环的泵是左心室，所以写左室。"
+        },
+        {
+          "text": "卒中",
+          "cue": "脑血管堵塞或破裂造成的急性脑损害，合称什么？",
+          "wrong": [
+            "脑梗死",
+            "脑出血"
+          ],
+          "tip": "缺血性和出血性都要涵盖，写总称“卒中”。"
+        },
+        {
+          "text": "蛋白尿",
+          "cue": "肾小球受损，蛋白质漏到尿中，叫作什么？",
+          "wrong": [
+            "血尿",
+            "糖尿"
+          ],
+          "tip": "这里丢失的是蛋白质，答案要体现这一点。"
+        },
+        {
+          "text": "视网膜病变",
+          "cue": "眼底小血管受累，对应的眼部改变是什么？",
+          "wrong": [
+            "角膜病变",
+            "晶状体病变"
+          ],
+          "tip": "眼底所见的是视网膜及其血管。"
+        },
+        {
+          "text": "动脉硬化",
+          "cue": "原文最后单列的血管壁改变是什么？",
+          "wrong": [
+            "静脉硬化",
+            "动脉痉挛"
+          ],
+          "tip": "长期改变强调动脉壁变硬，痉挛描述收缩。"
+        }
+      ],
+      "refs": [
+        {
+          "title": "世界卫生组织 · 高血压与并发症",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hypertension"
+        },
+        {
+          "title": "美国心脏协会 · 高血压和肾脏",
+          "url": "https://www.heart.org/en/health-topics/high-blood-pressure/health-threats-from-high-blood-pressure/high-blood-pressure-and-your-kidneys"
+        },
+        {
+          "title": "美国心脏协会 · 高血压造成的健康风险",
+          "url": "https://www.heart.org/en/health-topics/high-blood-pressure/health-threats-from-high-blood-pressure"
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "title": "恶性肿瘤的治疗",
+      "question": "简述恶性肿瘤的综合治疗手段。",
+      "answer": "恶性肿瘤治疗：手术、放疗、化疗、靶向、免疫、内分泌治疗。",
+      "prefix": "恶性肿瘤治疗：",
+      "kind": "原文",
+      "scene": "先想到手术切除，再看下面四种方法。最后，还有一种从激素入手。",
+      "note": "补齐首尾两项。手术直接切除病灶，内分泌治疗干预激素信号。具体组合取决于肿瘤类型和病情。",
+      "memory": "手、放、化、靶、免、内。",
+      "cards": [
+        {
+          "label": "放疗",
+          "text": "图中设备把放射线对准病灶，损伤肿瘤细胞。",
+          "image": "radiation",
+          "alt": "放射治疗设备与治疗前定位"
+        },
+        {
+          "label": "化疗",
+          "text": "用药物杀伤或抑制癌细胞。照片中的患者正在接受化疗。",
+          "image": "chemo",
+          "alt": "接受化疗并使用冷却手套的患者"
+        },
+        {
+          "label": "靶向",
+          "text": "先寻找与肿瘤生长有关的特定分子，再选针对它的药物。",
+          "image": "targeted",
+          "alt": "按患者与疾病特征选择靶向治疗的示意图"
+        },
+        {
+          "label": "免疫",
+          "text": "帮助免疫系统识别或攻击肿瘤。图中展示一种 T 细胞疗法。",
+          "image": "immune",
+          "alt": "改造 T 细胞并回输的免疫治疗示意图"
+        }
+      ],
+      "blanks": [
+        {
+          "text": "手术",
+          "cue": "直接切除病灶属于哪一种？",
+          "wrong": [
+            "放疗",
+            "化疗"
+          ],
+          "tip": "切除是手术的动作。"
+        },
+        {
+          "text": "放疗",
+          "cue": "利用放射线损伤肿瘤细胞的是哪一种？",
+          "wrong": [
+            "化疗",
+            "热疗"
+          ],
+          "tip": "放射线对应放疗，热疗用的是热。"
+        },
+        {
+          "text": "化疗",
+          "cue": "传统细胞毒性药物治疗，原文缩写为？",
+          "wrong": [
+            "放疗",
+            "靶向"
+          ],
+          "tip": "这里强调传统化学药物杀伤或抑制癌细胞。"
+        },
+        {
+          "text": "靶向",
+          "cue": "针对特定分子靶点，原文用哪两个字？",
+          "wrong": [
+            "免疫",
+            "化疗"
+          ],
+          "tip": "先找特定靶点，再选药。"
+        },
+        {
+          "text": "免疫",
+          "cue": "激活人体自身防御机制对抗肿瘤，对应哪一类？",
+          "wrong": [
+            "靶向",
+            "内分泌"
+          ],
+          "tip": "人体识别和攻击异常细胞，联想到免疫系统。"
+        },
+        {
+          "text": "内分泌",
+          "cue": "干预部分肿瘤依赖的激素信号，补全最后一项。",
+          "wrong": [
+            "免疫",
+            "靶向"
+          ],
+          "tip": "激素信号提示内分泌治疗。"
+        }
+      ],
+      "refs": [
+        {
+          "title": "美国国家癌症研究所 · 肿瘤治疗类型",
+          "url": "https://www.cancer.gov/about-cancer/treatment/types"
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "title": "三个产程",
+      "question": "简述正常分娩的三个产程。",
+      "answer": "三产程：宫颈扩张期、胎儿娩出期、胎盘娩出期。",
+      "prefix": "三产程：",
+      "kind": "原文",
+      "scene": "把分娩想成连续的三个画面。每一段结束时，发生了什么？",
+      "note": "宝宝出生只到第二产程的终点。还要再写出第三产程，才算把这题答全。",
+      "memory": "开宫口 → 出宝宝 → 出胎盘。",
+      "cards": [
+        {
+          "label": "宫颈扩张期",
+          "text": "从规律宫缩、宫颈逐渐扩张，到宫口开全。",
+          "image": "birth",
+          "alt": "第一产程结束时宫口开全",
+          "view": [
+            452,
+            66,
+            279,
+            296,
+            767,
+            1200
+          ]
+        },
+        {
+          "label": "胎儿娩出期",
+          "text": "从宫口开全，到宝宝整个娩出。",
+          "image": "birth",
+          "alt": "第二产程末胎儿娩出",
+          "view": [
+            461,
+            739,
+            265,
+            225,
+            767,
+            1200
+          ]
+        },
+        {
+          "label": "胎盘娩出期",
+          "text": "从胎儿娩出，到胎盘娩出。",
+          "image": "birth",
+          "alt": "第三产程胎盘和胎膜娩出",
+          "view": [
+            461,
+            1010,
+            265,
+            180,
+            767,
+            1200
+          ]
+        }
+      ],
+      "blanks": [
+        {
+          "text": "宫颈扩张期",
+          "cue": "第一产程以宫口开全为终点，原文叫什么？",
+          "wrong": [
+            "宫颈成熟期",
+            "胎儿下降期"
+          ],
+          "tip": "第一阶段看宫口从开始扩张到开全。"
+        },
+        {
+          "text": "胎儿娩出期",
+          "cue": "第二产程从宫口开全到谁娩出？",
+          "wrong": [
+            "胎盘娩出期",
+            "胎儿衔接期"
+          ],
+          "tip": "第二阶段的终点是宝宝整个娩出。"
+        },
+        {
+          "text": "胎盘娩出期",
+          "cue": "宝宝出生之后，第三产程的完整名称是什么？",
+          "wrong": [
+            "胎盘剥离期",
+            "胎儿娩出期"
+          ],
+          "tip": "胎盘剥离后还要娩出，原文用“娩出期”。"
+        }
+      ],
+      "refs": [
+        {
+          "title": "OpenStax · 分娩各阶段",
+          "url": "https://openstax.org/books/maternal-newborn-nursing/pages/15-2-stages-of-labor"
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "title": "腹痛的三种类型",
+      "question": "简述腹痛的发病机制及各类腹痛的临床特点。",
+      "answer": "腹痛：内脏痛因牵拉或痉挛，定位模糊；躯体痛因壁腹膜受刺激，定位准；牵涉痛经同节段神经传导，痛在远处。",
+      "prefix": "腹痛：",
+      "kind": "原文",
+      "scene": "“说不清哪儿疼”“能用一根手指指出来”“疼在另一个地方”，三句话各对应哪类痛？",
+      "note": "每类都写“原因＋疼在哪里”。例如胆囊出现问题，疼痛有时会牵涉到右肩胛附近。",
+      "memory": "内脏模糊、躯体准确、牵涉远处。",
+      "cards": [
+        {
+          "label": "内脏痛 · 说不清",
+          "text": "内脏被牵拉或发生痉挛，痛感常较模糊，难在腹部分区图上指出一个点。",
+          "image": "regions",
+          "alt": "腹部体表分区示意图"
+        },
+        {
+          "label": "躯体痛 · 指得准",
+          "text": "贴着腹壁的壁腹膜受刺激，疼痛位置往往更明确。",
+          "image": "peritoneum",
+          "alt": "腹膜从腹壁向脏器反折的解剖示意图"
+        },
+        {
+          "label": "牵涉痛 · 隔得远",
+          "text": "不同部位的信号汇入相同脊髓节段，疼痛可能出现在病灶以外。",
+          "image": "pain",
+          "alt": "内脏相关的体表牵涉痛区域分布图"
+        }
+      ],
+      "blanks": [
+        {
+          "text": "牵拉或痉挛",
+          "cue": "内脏受拉，或平滑肌强烈收缩。原句把哪两种原因并列？",
+          "wrong": [
+            "受压或摩擦",
+            "扭转或挤压"
+          ],
+          "tip": "抓住受拉和痉挛两种机制，连接词是“或”。"
+        },
+        {
+          "text": "定位模糊",
+          "cue": "内脏痛常常难以指出一个点，原文如何形容？",
+          "wrong": [
+            "定位准确",
+            "定位固定"
+          ],
+          "tip": "内脏痛往往难以明确定位。"
+        },
+        {
+          "text": "壁腹膜受刺激",
+          "cue": "躯体痛来自贴着腹壁的哪层组织受刺激？",
+          "wrong": [
+            "脏腹膜受刺激",
+            "肠黏膜受刺激"
+          ],
+          "tip": "和腹壁相贴的是壁腹膜，别把“壁”换成“脏”。"
+        },
+        {
+          "text": "定位准",
+          "cue": "与内脏痛相对，躯体痛的位置特点是什么？",
+          "wrong": [
+            "定位模糊",
+            "定位游移"
+          ],
+          "tip": "想象用手准确指出疼痛处。"
+        },
+        {
+          "text": "同节段神经传导",
+          "cue": "牵涉痛来自信号在相同脊髓节段汇合，原文怎样概括？",
+          "wrong": [
+            "不同节段神经传导",
+            "同侧外周神经传导"
+          ],
+          "tip": "关键是“同节段”，和是否同侧是两回事。"
+        },
+        {
+          "text": "痛在远处",
+          "cue": "感到疼的位置离原发病灶较远，原文怎么说？",
+          "wrong": [
+            "痛在局部",
+            "痛在原处"
+          ],
+          "tip": "牵涉痛的痛感可出现在病灶以外。"
+        }
+      ],
+      "refs": [
+        {
+          "title": "MSD 诊疗手册 · 急性腹痛的三种机制",
+          "url": "https://www.msdmanuals.com/professional/gastrointestinal-disorders/acute-abdomen-and-surgical-gastroenterology/acute-abdominal-pain"
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "title": "腹部检查",
+      "question": "简述腹部体格检查的主要内容及顺序。",
+      "answer": "腹检：视外形、听肠鸣音、叩移动性浊音、触压痛及包块。",
+      "prefix": "腹检：",
+      "kind": "原文",
+      "scene": "想象你正站在患者床边。先看一眼，接下来该拿听诊器，还是直接用手检查？",
+      "note": "为什么先听？叩诊和触诊可能影响肠道活动。先听，才能尽量保留原来的肠鸣音。",
+      "memory": "视、听、叩、触。",
+      "cards": [
+        {
+          "label": "视外形",
+          "text": "先看腹部是否对称，有没有膨隆或凹陷。",
+          "image": "inspection",
+          "alt": "腹部外形和四象限分区照片"
+        },
+        {
+          "label": "听肠鸣音",
+          "text": "蓝点标出听诊位置。听一听肠道活动产生的声音。",
+          "image": "auscultation",
+          "alt": "四个蓝点标出腹部的听诊位置"
+        },
+        {
+          "label": "叩移动性浊音",
+          "text": "图示叩诊手势。比较变换体位前后，浊音区会不会移动。",
+          "image": "percussion",
+          "alt": "一手指尖敲击另一手中指，示范间接叩诊手势"
+        },
+        {
+          "label": "触压痛及包块",
+          "text": "最后用手触诊，分清哪里按着痛、有没有摸到包块。",
+          "image": "palpation",
+          "alt": "在模型腹部示范手指并拢进行触诊"
+        }
+      ],
+      "blanks": [
+        {
+          "text": "视外形",
+          "cue": "按课本顺序，第一步用眼观察哪一项？",
+          "wrong": [
+            "视体位",
+            "视面容"
+          ],
+          "tip": "这一题看的是腹部外形。体位和面容属于一般观察。"
+        },
+        {
+          "text": "听肠鸣音",
+          "cue": "第二步要听肠蠕动产生的声音，原文写什么？",
+          "wrong": [
+            "听血管杂音",
+            "听腹膜摩擦音"
+          ],
+          "tip": "肠道活动产生肠鸣音。血管杂音也能听到，但不对应此提示。"
+        },
+        {
+          "text": "叩移动性浊音",
+          "cue": "换体位后比较浊音区变化，原文用哪一项？",
+          "wrong": [
+            "叩固定性浊音",
+            "叩肝浊音界"
+          ],
+          "tip": "游离液体可随体位改变而移动，所以要把“移动性”写全。"
+        },
+        {
+          "text": "触压痛及包块",
+          "cue": "最后一步既检查按压痛，也摸异常肿块，原文怎样合写？",
+          "wrong": [
+            "触压痛及反跳痛",
+            "触肌紧张及包块"
+          ],
+          "tip": "要有“压痛”和“包块”两个对象。只写触诊这个动作还不够。"
+        }
+      ],
+      "refs": [
+        {
+          "title": "Open RN · 腹部检查的顺序与要点",
+          "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/12-3-gastrointestinal-and-genitourinary-assessment/"
+        },
+        {
+          "title": "多伦多都会大学 · 腹部听诊",
+          "url": "https://pressbooks.library.torontomu.ca/assessmentnursingmain/chapter/abdomen-auscultation/"
+        },
+        {
+          "title": "多伦多都会大学 · 腹部叩诊",
+          "url": "https://pressbooks.library.torontomu.ca/assessmentnursingmain/chapter/abdomen-percussion/"
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "title": "传染病的基本特征",
+      "question": "简述传染病的基本特征。",
+      "answer": "传染病：病原体、传染性、流行病学特征、感染后免疫。",
+      "prefix": "传染病：",
+      "kind": "原文",
+      "scene": "把一次流行当成一条时间线。谁引起、怎样传、在哪些人中出现、感染后又怎样？",
+      "note": "别把“病原体”写成“传染源”。前者是致病的微生物等，后者是排出病原体的人或动物等。感染后免疫的强度和持续时间会有差异。",
+      "memory": "谁致病 → 能传播 → 有分布 → 留免疫。",
+      "cards": [
+        {
+          "label": "病原体",
+          "text": "先找致病的“谁”。图中是麻疹病毒的显微图。",
+          "image": "virus",
+          "alt": "电镜下的麻疹病毒颗粒"
+        },
+        {
+          "label": "传染性",
+          "text": "病原体能沿一定途径传播。打喷嚏展示了飞沫散出的情形。",
+          "image": "sneeze",
+          "alt": "打喷嚏时从口鼻散出的飞沫"
+        },
+        {
+          "label": "流行病学特征",
+          "text": "看时间、地点和人群分布。不同颜色的线表示各地每周病例数的变化。",
+          "image": "weekly",
+          "alt": "西非埃博拉疫情中不同地区的每周新增病例曲线"
+        },
+        {
+          "label": "感染后免疫",
+          "text": "感染后机体可能获得一定免疫力。图中的 Y 形结构是抗体。",
+          "image": "antibody",
+          "alt": "抗体的 Y 形结构及抗原结合位点"
+        }
+      ],
+      "blanks": [
+        {
+          "text": "病原体",
+          "cue": "病毒、细菌等致病因素，合称什么？",
+          "wrong": [
+            "传染源",
+            "携带者"
+          ],
+          "tip": "病原体是致病者，传染源则是病原体传出来的来源。"
+        },
+        {
+          "text": "传染性",
+          "cue": "能够经一定途径传给其他人，体现哪一种性质？",
+          "wrong": [
+            "致病性",
+            "易感性"
+          ],
+          "tip": "能传播说的是传染性，能引起疾病说的是致病性。"
+        },
+        {
+          "text": "流行病学特征",
+          "cue": "时间、地区和人群的分布规律，原文怎样概括？",
+          "wrong": [
+            "临床表现特征",
+            "病原生物学特征"
+          ],
+          "tip": "时间、地点、人群是流行病学描述分布的三个维度。"
+        },
+        {
+          "text": "感染后免疫",
+          "cue": "经历一次自然感染之后可能形成什么？",
+          "wrong": [
+            "接种后免疫",
+            "先天性免疫"
+          ],
+          "tip": "这里要注明免疫发生在感染后，其持续时间因病而异。"
+        }
+      ],
+      "refs": [
+        {
+          "title": "南方医科大学 · 传染病学总论",
+          "url": "https://aike.smu.edu.cn/pluginfile.php/503953/mod_resource/content/1/%E6%84%9F%E6%9F%93%E5%86%85%E7%A7%91-%E4%BC%A0%E6%9F%93%E7%97%85%E5%AD%A6%E6%80%BB%E8%AE%BA-%E5%88%98%E5%BF%97%E5%8D%8E.pdf#page=19"
+        },
+        {
+          "title": "美国 CDC · 感染链与传播途径",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson1/section10.html"
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "title": "糖尿病酮症酸中毒",
+      "question": "简述糖尿病酮症酸中毒的治疗原则。",
+      "answer": "酮症酸中毒：补液、小剂量胰岛素、监测补钾、必要时纠酸、去除诱因。",
+      "prefix": "酮症酸中毒：",
+      "kind": "原文",
+      "scene": "胰岛素不足，酮体积聚，身体还会丢失水和电解质。把每个问题和一个处理方向配起来。",
+      "note": "最后还要查找并处理感染等诱因。酮症酸中毒是急症，应立即就医。补钾和胰岛素需结合化验，碳酸氢钠不作常规治疗。",
+      "memory": "液、胰、钾、酸、因。",
+      "cards": [
+        {
+          "label": "脱水 → 补液",
+          "text": "尿量增多可带走水分，治疗时需要评估并补充液体。",
+          "image": "fluids",
+          "alt": "静脉输液袋与输液管"
+        },
+        {
+          "label": "酮体增多 → 胰岛素",
+          "text": "胰岛素有助于抑制酮体继续生成。原句“小剂量”也要记住。",
+          "image": "insulin",
+          "alt": "两瓶胰岛素制剂示例，图片不代表具体用药选择"
+        },
+        {
+          "label": "钾变化 → 监测补钾",
+          "text": "治疗过程中血钾会变化，要看检测结果决定是否补钾。低钾会影响心电活动。",
+          "image": "ecg",
+          "alt": "低钾血症的心电图示例"
+        },
+        {
+          "label": "严重酸中毒 → 必要时纠酸",
+          "text": "血气检查帮助评估酸中毒程度。是否需要额外纠酸，由医生根据病情判断。",
+          "image": "acid",
+          "alt": "血气检测及酸碱指标示意"
+        }
+      ],
+      "blanks": [
+        {
+          "text": "补液",
+          "cue": "针对水分大量丢失，原文概括的第一项是什么？",
+          "wrong": [
+            "补糖",
+            "补钾"
+          ],
+          "tip": "先对应脱水这个问题，写“补液”。"
+        },
+        {
+          "text": "小剂量胰岛素",
+          "cue": "补全原文明示的剂量特点和药物名称。",
+          "wrong": [
+            "短效胰岛素",
+            "基础胰岛素"
+          ],
+          "tip": "原句要写剂量特点。短效描述作用时间，基础描述用途。"
+        },
+        {
+          "text": "监测补钾",
+          "cue": "哪个词组同时包括动态观察和按检查结果补充钾？",
+          "wrong": [
+            "监测血钾",
+            "监测补钠"
+          ],
+          "tip": "只写监测少了按需补充，只写补钾又漏了监测。"
+        },
+        {
+          "text": "必要时纠酸",
+          "cue": "纠酸需按病情判断。哪种写法保留了原句的条件？",
+          "wrong": [
+            "必要时查血气",
+            "评估酸中毒"
+          ],
+          "tip": "这里考的是“必要时”采取的处理，查血气是评估。"
+        },
+        {
+          "text": "去除诱因",
+          "cue": "感染等因素可能诱发发作，最后一项的处理目标是什么？",
+          "wrong": [
+            "查找诱因",
+            "监测诱因"
+          ],
+          "tip": "查到原因之后还要处理它，记住动词“去除”。"
+        }
+      ],
+      "refs": [
+        {
+          "title": "多学会成人高血糖危象共识 · 治疗、血钾与纠酸",
+          "url": "https://diabetesjournals.org/care/article/doi/10.2337/dci24-0032/156808/Hyperglycemic-Crises-in-Adults-With-Diabetes-A"
+        },
+        {
+          "title": "PubMed · 2024 年共识摘要",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39052901/"
+        }
+      ]
+    }
+  ],
+  "images": {
+    "contraction": {
+      "title": "106 Pregnancy-Positive Feedback.jpg",
+      "author": "OpenStax",
+      "url": "https://commons.wikimedia.org/wiki/File:106_Pregnancy-Positive_Feedback.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "src": "images/contraction.webp",
+      "fit": true,
+      "change": "适配尺寸，转为 WebP"
+    },
+    "pelvis": {
+      "title": "Gray241.png",
+      "author": "Henry Vandyke Carter",
+      "url": "https://commons.wikimedia.org/wiki/File:Gray241.png",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "src": "images/pelvis.webp",
+      "fit": true,
+      "change": "适配尺寸，转为 WebP"
+    },
+    "position": {
+      "title": "Bumm 158 lg.jpg",
+      "author": "Ernst Bumm & Albrecht Mayer",
+      "url": "https://commons.wikimedia.org/wiki/File:Bumm_158_lg.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "src": "images/position.webp",
+      "fit": true,
+      "change": "适配尺寸，转为 WebP"
+    },
+    "midwife": {
+      "title": "Pregnancy Check Up.jpg",
+      "author": "Jacob Sippel",
+      "url": "https://commons.wikimedia.org/wiki/File:Pregnancy_Check_Up.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "src": "images/midwife.webp",
+      "change": "适配尺寸，转为 WebP"
+    },
+    "pneumococcus": {
+      "title": "Streptococcus pneumoniae.jpg",
+      "author": "CDC / Janice Carr",
+      "url": "https://commons.wikimedia.org/wiki/File:Streptococcus_pneumoniae.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "src": "images/pneumococcus.webp",
+      "change": "适配尺寸，转为 WebP"
+    },
+    "oxygen": {
+      "title": "Nasalprongs.JPG",
+      "author": "James Heilman, MD",
+      "url": "https://commons.wikimedia.org/wiki/File:Nasalprongs.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "src": "images/oxygen.webp",
+      "fit": true,
+      "change": "适配尺寸，转为 WebP"
+    },
+    "ventilator": {
+      "title": "Servo I Ventilator.jpg",
+      "author": "BreathDriver",
+      "url": "https://commons.wikimedia.org/wiki/File:Servo_I_Ventilator.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "src": "images/ventilator.webp",
+      "fit": true,
+      "change": "适配尺寸，转为 WebP"
+    },
+    "test": {
+      "title": "Pregnancy Test Positive.jpg",
+      "author": "Joe Goldberg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pregnancy_Test_Positive.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "src": "images/test.webp",
+      "fit": true,
+      "change": "适配尺寸，转为 WebP"
+    },
+    "ultrasound": {
+      "title": "Ultrasound of embryo at 5 weeks, colored.png",
+      "author": "Mikael Häggström，原图 X.Compagnion",
+      "url": "https://commons.wikimedia.org/wiki/File:Ultrasound_of_embryo_at_5_weeks,_colored.png",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "src": "images/ultrasound.webp",
+      "fit": true,
+      "change": "适配尺寸，转为 WebP"
+    },
+    "heart": {
+      "title": "Heart left ventricular hypertrophy sa.jpg",
+      "author": "Patrick J. Lynch, medical illustrator",
+      "url": "https://commons.wikimedia.org/wiki/File:Heart_left_ventricular_hypertrophy_sa.jpg",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+      "src": "images/heart.webp",
+      "fit": true,
+      "change": "适配尺寸，转为 WebP"
+    },
+    "stroke": {
+      "title": "Ischemic Stroke.svg",
+      "author": "ElinorHunt",
+      "url": "https://commons.wikimedia.org/wiki/File:Ischemic_Stroke.svg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "src": "images/stroke.webp",
+      "fit": true,
+      "change": "栅格化、适配尺寸，转为 WebP"
+    },
+    "urine": {
+      "title": "2020-04-03 10.07.45 Wonju Sevrance Christian Hospital Healthcare Center.jpg",
+      "author": "Choi Kwang-mo",
+      "url": "https://commons.wikimedia.org/wiki/File:2020-04-03_10.07.45_Wonju_Sevrance_Christian_Hospital_Healthcare_Center.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "src": "images/urine.webp",
+      "change": "适配尺寸，转为 WebP"
+    },
+    "retina": {
+      "title": "Hypertensiveretinopathy.jpg",
+      "author": "Frank Wood",
+      "url": "https://commons.wikimedia.org/wiki/File:Hypertensiveretinopathy.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "src": "images/retina.webp",
+      "fit": true,
+      "change": "适配尺寸，转为 WebP"
+    },
+    "radiation": {
+      "title": "Radiation therapy.jpg",
+      "author": "Dina Wakulchik",
+      "url": "https://commons.wikimedia.org/wiki/File:Radiation_therapy.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "src": "images/radiation.webp",
+      "change": "适配尺寸，转为 WebP"
+    },
+    "chemo": {
+      "title": "Chemotherapy with acral cooling.jpg",
+      "author": "Jenny Mealing",
+      "url": "https://commons.wikimedia.org/wiki/File:Chemotherapy_with_acral_cooling.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "src": "images/chemo.webp",
+      "fit": true,
+      "change": "适配尺寸，转为 WebP"
+    },
+    "targeted": {
+      "title": "Targeted Therapy.svg",
+      "author": "Simon Caulton",
+      "url": "https://commons.wikimedia.org/wiki/File:Targeted_Therapy.svg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "src": "images/targeted.webp",
+      "fit": true,
+      "change": "栅格化、适配尺寸，转为 WebP"
+    },
+    "immune": {
+      "title": "CAR T-cell Therapy.svg",
+      "author": "Reyasingh56",
+      "url": "https://commons.wikimedia.org/wiki/File:CAR_T-cell_Therapy.svg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "src": "images/immune.webp",
+      "fit": true,
+      "change": "栅格化、适配尺寸，转为 WebP"
+    },
+    "birth": {
+      "title": "2920 Stages of Childbirth-en.svg",
+      "author": "Jmarchn",
+      "url": "https://commons.wikimedia.org/wiki/File:2920_Stages_of_Childbirth-en.svg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "src": "images/birth.webp",
+      "fit": true,
+      "change": "栅格化、适配尺寸，转为 WebP，卡片按产程分段展示"
+    },
+    "regions": {
+      "title": "Gray1220.svg",
+      "author": "Henry Vandyke Carter",
+      "url": "https://commons.wikimedia.org/wiki/File:Gray1220.svg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "src": "images/regions.webp",
+      "fit": true,
+      "change": "栅格化、适配尺寸，转为 WebP"
+    },
+    "peritoneum": {
+      "title": "Gray1040.png",
+      "author": "Henry Vandyke Carter",
+      "url": "https://commons.wikimedia.org/wiki/File:Gray1040.png",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "src": "images/peritoneum.webp",
+      "fit": true,
+      "change": "适配尺寸，转为 WebP"
+    },
+    "pain": {
+      "title": "1506 Referred Pain Chart.jpg",
+      "author": "OpenStax College",
+      "url": "https://commons.wikimedia.org/wiki/File:1506_Referred_Pain_Chart.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "src": "images/pain.webp",
+      "fit": true,
+      "change": "适配尺寸，转为 WebP"
+    },
+    "virus": {
+      "title": "Measles virus.JPG",
+      "author": "CDC / Cynthia S. Goldsmith",
+      "url": "https://commons.wikimedia.org/wiki/File:Measles_virus.JPG",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "src": "images/virus.webp",
+      "change": "适配尺寸，转为 WebP"
+    },
+    "sneeze": {
+      "title": "Sneeze.JPG",
+      "author": "CDC / James Gathany",
+      "url": "https://commons.wikimedia.org/wiki/File:Sneeze.JPG",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "src": "images/sneeze.webp",
+      "change": "适配尺寸，转为 WebP"
+    },
+    "weekly": {
+      "title": "2014 West Africa Ebola Epidemic - New Cases per Week.svg",
+      "author": "Delphi234",
+      "url": "https://commons.wikimedia.org/wiki/File:2014_West_Africa_Ebola_Epidemic_-_New_Cases_per_Week.svg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "src": "images/weekly.webp",
+      "fit": true,
+      "change": "栅格化、适配尺寸，转为 WebP"
+    },
+    "antibody": {
+      "title": "Antibody.svg",
+      "author": "Fvasconcellos",
+      "url": "https://commons.wikimedia.org/wiki/File:Antibody.svg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "src": "images/antibody.webp",
+      "fit": true,
+      "change": "栅格化、适配尺寸，转为 WebP"
+    },
+    "fluids": {
+      "title": "Infuuszakjes.jpg",
+      "author": "Harmid",
+      "url": "https://commons.wikimedia.org/wiki/File:Infuuszakjes.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "src": "images/fluids.webp",
+      "fit": true,
+      "change": "适配尺寸，转为 WebP"
+    },
+    "insulin": {
+      "title": "Inzulín.jpg",
+      "author": "Mr Hyde",
+      "url": "https://commons.wikimedia.org/wiki/File:Inzul%C3%ADn.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "src": "images/insulin.webp",
+      "fit": true,
+      "change": "适配尺寸，转为 WebP"
+    },
+    "ecg": {
+      "title": "LowKECG.JPG",
+      "author": "James Heilman, MD",
+      "url": "https://commons.wikimedia.org/wiki/File:LowKECG.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "src": "images/ecg.webp",
+      "fit": true,
+      "change": "适配尺寸，转为 WebP"
+    },
+    "acid": {
+      "title": "Blood gas test hariadhi.svg",
+      "author": "Hariadhi",
+      "url": "https://commons.wikimedia.org/wiki/File:Blood_gas_test_hariadhi.svg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "src": "images/acid.webp",
+      "fit": true,
+      "change": "栅格化、适配尺寸，转为 WebP"
+    },
+    "inspection": {
+      "title": "Figure 4 · Abdominal quadrants",
+      "author": "Lapum & Hughes · Toronto Metropolitan University",
+      "url": "https://pressbooks.library.torontomu.ca/assessmentnursingmain/chapter/abdomen-inspection/",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "src": "images/inspection.webp",
+      "change": "适配尺寸，转为 WebP"
+    },
+    "auscultation": {
+      "title": "Figure 6 · Pattern of auscultation",
+      "author": "Lapum & Hughes · Toronto Metropolitan University",
+      "url": "https://pressbooks.library.torontomu.ca/assessmentnursingmain/chapter/abdomen-auscultation/",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "src": "images/auscultation.webp",
+      "change": "适配尺寸，转为 WebP"
+    },
+    "percussion": {
+      "title": "Figure 7 · Indirect percussion",
+      "author": "Lapum & Hughes · Toronto Metropolitan University",
+      "url": "https://pressbooks.library.torontomu.ca/assessmentnursingmain/chapter/abdomen-percussion/",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "src": "images/percussion.webp",
+      "change": "适配尺寸，转为 WebP"
+    },
+    "palpation": {
+      "title": "DSC_2286-1024x678.jpg",
+      "author": "British Columbia Institute of Technology",
+      "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/12-3-gastrointestinal-and-genitourinary-assessment/",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "src": "images/palpation.webp",
+      "change": "适配尺寸，转为 WebP"
+    }
+  }
+}

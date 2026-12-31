@@ -1,0 +1,108 @@
+@media(hover:hover) {
+  .nav button:enabled:hover,.icon-btn:hover,dialog header button:hover,.directory-btn:hover,#switch button[aria-pressed=false]:hover,.secondary:hover,.choice:not(.wrong-choice,.right-choice):hover {background:#dee9de}
+  .primary:hover {background:var(--dark)}
+  .subtle:hover {text-decoration:underline;text-underline-offset:4px}
+  .picture:hover .zoom {background:var(--teal)}
+}
+@media(max-width:1000px){
+  .wrap {width:92%}
+  .leaf {padding:22px 20px}
+  #switch button {padding:0 14px}
+  .right {flex-basis:37%}
+  .figures,.figures.three {gap:18px 14px}
+  .label {font-size:18px}
+  .picture {aspect-ratio:1.78}
+  .figures p {font-size:14px}
+}
+@media(max-width:800px){
+  .wrap {width:min(92%,650px)}
+  .mast-in {min-height:69px;gap:13px}
+  .intro,.spread {display:block}
+  .intro {margin:23px 0 20px}
+  #switch {margin-top:18px}
+  #switch button {flex:1;padding:0 7px;gap:6px}
+  .right {margin-top:23px}
+  .leaf {padding:22px 23px}
+  .copy {font-size:22px;margin:15px 0 18px}
+  .scene {font-size:17px;margin-bottom:15px}
+  .figures p {font-size:15px}
+  .picture {aspect-ratio:1.75}
+  .note {margin-top:16px;padding-top:13px}
+  .work {border:none;padding:0}
+  .blanked {padding:7px 0 14px;font-size:21px;line-height:2.75}
+  .slot {font-size:17px;min-width:3.6em;padding:4px 10px}
+  textarea {min-height:155px}
+  .shortcut {display:none}
+  footer {margin-top:23px}
+}
+@media(max-width:560px){
+  .wrap {width:calc(100% - 36px)}
+  .mast-in {gap:8px;min-height:62px}
+  .brand {gap:5px}
+  .brand svg {width:30px;height:30px}
+  .brand strong {font-size:19px;letter-spacing:0}
+  #subject {font-size:13px;padding-left:9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .nav {gap:0;margin-right:-9px}
+  .nav button {width:39px}
+  .nav button[data-do=directory] {gap:5px;padding:0 8px;border:0;background:none;font-size:14px}
+  .nav .list-icon {display:none}
+  .intro {margin:20px 0 17px}
+  .line {gap:11px}
+  h1 {font-size:27px}
+  #number {font-size:29px}
+  #question {font-size:16px;margin-top:6px}
+  #switch {margin-top:14px;padding:3px}
+  #switch button {font-size:14px;min-height:44px;padding:0 3px}
+  .scene {font-size:16px;margin-bottom:13px}
+  .figures {gap:16px 12px}
+  .figures.three {grid-template-columns:1fr;gap:14px}
+  .figures.three figure {display:grid;grid-template-columns:36% minmax(0,1fr);gap:12px;align-items:center}
+  .figures.three figcaption {margin:0}
+  .figures.three .textonly {display:block}
+  .picture,.pair .picture {aspect-ratio:1.47;border-radius:7px}
+  .picture .zoom {height:23px;width:23px;bottom:5px;right:5px}
+  .picture .zoom svg {width:14px}
+  .figures figcaption {margin-top:8px}
+  .label {font-size:18px;gap:5px}
+  .label b {font-size:11px;padding-right:5px}
+  .figures p {font-size:14px;line-height:1.65;margin-top:3px}
+  .note {font-size:14px}
+  .right {margin-top:19px}
+  .leaf {padding:19px 18px;border-radius:13px}
+  .memory {padding-top:15px}
+  .memory p {margin-top:5px}
+  .leaf>.primary {margin-top:20px}
+  .copy {font-size:20px;letter-spacing:.01em}
+  .solo figure {gap:15px;grid-template-columns:39% minmax(0,1fr)}
+  .solo .picture {aspect-ratio:.6}
+  .tools .buttons {width:100%;justify-content:space-between}
+  .tools .primary {flex:1}
+  #typing .tools small {display:none}
+  .choice {font-size:16px;min-height:48px}
+  .blanked {font-size:19px;line-height:2.85}
+  .blanked .unit {font-size:.63em}
+  .slot {min-width:3em;font-size:16px;padding:4px 8px}
+  .status {font-size:13px}
+  .cue {font-size:18px;margin:9px 0 13px}
+  .pager {margin-top:6px}
+  .dots span {width:15px}
+  .primary,.secondary {padding:0 15px}
+  .buttons {gap:10px}
+  footer {flex-direction:column;align-items:flex-start;gap:0;padding-top:3px}
+  #modalBody {padding:10px 14px 16px}
+  .directory-btn {font-size:15px;padding:8px;gap:9px}
+}
+@media(max-width:370px){
+  .wrap {width:calc(100% - 28px)}
+  .brand strong {display:none}
+  #subject {padding:0;border:none}
+  .label {font-size:17px}
+  .leaf {padding:17px 14px}
+  #switch button {gap:4px;font-size:13px}
+  #switch button svg {width:15px}
+  .primary,.secondary {padding:0 12px;font-size:14px}
+  .label b {display:none}
+  .slot {min-width:2.7em}
+  .dots span {width:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

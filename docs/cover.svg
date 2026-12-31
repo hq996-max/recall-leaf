@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="402" viewBox="0 0 1320 402" role="img" aria-labelledby="title desc">
+  <title id="title">BeBayKa</title>
+  <desc id="desc">把各科简答题做成能翻、能选、能默写的网页。点击打开交互演示。</desc>
+  <defs>
+    <linearGradient id="slate" x1="0" y1="0" x2="1" y2=".6"><stop stop-color="#123f36"/><stop offset="1" stop-color="#1d5748"/></linearGradient>
+    <linearGradient id="paper" x2=".2" y2="1"><stop stop-color="#fffcf0"/><stop offset="1" stop-color="#f0efde"/></linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle r="1.1" cx="2" cy="2" fill="#c1e5c5" opacity=".24"/></pattern>
+    <g id="blade">
+      <path d="M0 0C-36-52-35-106 0-160C41-97 29-42 0 0Z" fill="currentColor"/>
+      <path d="M0 0Q7-81 0-160C3-115-4-59 0 0" fill="#184f42" opacity=".76"/>
+      <path d="M1-32Q9-47 23-59M1-54Q13-73 24-82M1-78L21-104M1-104L15-122M0-46Q-11-64-22-70M0-71Q-10-87-22-94M1-94L-16-115" fill="none" stroke="#184f42" stroke-width="1" opacity=".42"/>
+    </g>
+  </defs>
+  <rect width="1320" height="402" rx="25" fill="url(#slate)"/>
+  <rect x="670" y="17" width="621" height="366" fill="url(#dots)" opacity=".73"/>
+  <g transform="translate(72 52)">
+    <path d="M0 8Q18 10 18 29Q3 25 0 8" fill="#a7d3aa"/>
+    <path d="M36 0Q35 26 19 29Q16 8 36 0" fill="#fffbe9"/>
+    <path d="M18 30L11 17M19 30L31 9" stroke="#134236" fill="none" stroke-width="1.6"/>
+    <circle cx="11" cy="3" r="3" fill="#efa172"/>
+    <text x="55" y="23" fill="#d8ebd7" font-family="Arial,sans-serif" font-size="20" font-weight="500" letter-spacing="5">BEBAYKA</text>
+  </g>
+  <g font-family="Georgia, 'Songti SC', 'Noto Serif CJK SC', 'SimSun', serif">
+    <text x="67" y="184" fill="#fffcf1" font-size="87" font-weight="700" letter-spacing="5">BeBayKa</text>
+    <text x="73" y="246" fill="#deede1" font-size="30" letter-spacing="1.8">把简答题，变成一页能练的书。</text>
+  </g>
+  <g transform="translate(73 301)">
+    <rect width="222" height="58" fill="#fff9e8" rx="29"/>
+    <text x="29" y="38" fill="#154e41" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="22" font-weight="600">打开交互演示</text>
+    <path d="M178 36l14-14m-14 0h14v14" stroke="#154e41" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  </g>
+  <g fill="none" stroke="#b8dabf" stroke-width="1" opacity=".34">
+    <circle cx="1000" cy="209" r="161"/><circle cx="1000" cy="209" r="182"/>
+    <path d="M755 209h496M1000 20v362" stroke-dasharray="3 8"/>
+  </g>
+  <circle cx="1110" cy="94" r="48" fill="#eaa578"/>
+  <g transform="translate(1003 292)">
+    <path d="M0 0Q-30-109-2-238M0-5Q-29-67-111-152M0-7Q50-94 120-154" fill="none" stroke="#a9cfab" stroke-width="3"/>
+    <use href="#blade" transform="translate(-9 -111) rotate(-4) scale(.88)" color="#e3eac2"/>
+    <use href="#blade" transform="translate(-6 -75) rotate(-42) scale(1.1)" color="#a9cb97"/>
+    <use href="#blade" transform="translate(-10 -94) rotate(37) scale(.87)" color="#74ad89"/>
+    <use href="#blade" transform="translate(37 -62) rotate(63) scale(.98)" color="#cfe6ae"/>
+    <use href="#blade" transform="translate(-35 -43) rotate(-68) scale(.82)" color="#5b9979"/>
+    <path d="M-226 45Q-115 27 0 68Q116 27 226 45" fill="none" stroke="#83b796" stroke-width="4"/>
+    <path d="M-217 31Q-115 14 0 63Q132 14 218 31L192-51Q87-66 0-16Q-95-66-195-51Z" fill="#b9d5b3"/>
+    <path d="M-203 17Q-97-1 0 59Q107-1 203 17L177-65Q75-78 0-18Q-87-79-177-65Z" fill="url(#paper)"/>
+    <path d="M-171-46Q-74-54-17-14M-178-27Q-92-39-21 4M-184-9Q-106-22-22 23M21-13Q85-54 168-47M21 6Q99-38 175-28M24 25Q101-18 180-10" fill="none" stroke="#9cb7a0" stroke-width="2.5" opacity=".8"/>
+    <path d="M0-18V59" stroke="#94ae96" stroke-width="2"/>
+    <path d="M94-55q10-4 24-5L123 35l-13-9-12 13Z" fill="#d67d52"/>
+  </g>
+</svg>

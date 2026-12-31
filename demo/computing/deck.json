@@ -1,0 +1,121 @@
+{
+  "id": "computing",
+  "title": "计算机基础",
+  "images": {
+    "cpu": {
+      "src": "von.png",
+      "title": "Von Neumann Architecture.svg",
+      "author": "Kapooht",
+      "url": "https://commons.wikimedia.org/wiki/File:Von_Neumann_Architecture.svg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "change": "采用维基共享资源的 960 像素宽 PNG 渲染图，完整显示。",
+      "fit": true
+    },
+    "ram": {
+      "src": "ram.jpg",
+      "title": "RAM-2GB.jpg",
+      "author": "Whityya23",
+      "url": "https://commons.wikimedia.org/wiki/File:RAM-2GB.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "change": "采用维基共享资源的 960 像素宽缩略图，完整显示。",
+      "fit": true
+    },
+    "pc": {
+      "src": "ibm.jpg",
+      "title": "Ibm pc 5150.jpg",
+      "author": "Ruben de Rijcke，背景处理 Gwolf",
+      "url": "https://commons.wikimedia.org/wiki/File:Ibm_pc_5150.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "change": "采用维基共享资源的 960 像素宽缩略图，完整显示。",
+      "fit": true
+    }
+  },
+  "items": [
+    {
+      "title": "硬件的组成",
+      "kind": "原文",
+      "page": "样题所附答案",
+      "question": "简述计算机硬件的五大组成部分。",
+      "answer": "运算器、控制器、存储器、输入设备、输出设备。",
+      "scene": "用键盘敲下 2＋3，屏幕显示 5，哪些部件一起完成了这件事？",
+      "cards": [
+        {
+          "label": "谁来算，谁指挥",
+          "image": "cpu",
+          "alt": "中央处理器内有两个粉色方框，控制单元在上，算术逻辑单元在下。",
+          "text": "看中央处理器里的两个粉色框。下方的运算器做加法，上方的控制器指挥各部件配合。"
+        },
+        {
+          "label": "程序和数据放哪儿",
+          "image": "ram",
+          "alt": "桌上并排放着两根绿色内存条，能看见黑色芯片。",
+          "text": "看内存条上的黑色芯片。内存属于存储器，可以暂存正在使用的程序和数据。"
+        },
+        {
+          "label": "输入和输出",
+          "image": "pc",
+          "alt": "一台 IBM 个人电脑，键盘在前，显示器在上。",
+          "text": "前面的键盘把数字送进去，是输入设备。上面的显示器把结果呈现出来，是输出设备。"
+        }
+      ],
+      "note": "按这道题的分类，中央处理器里要分别答出运算器和控制器，只写“中央处理器”会漏掉这两项的名称。",
+      "memory": "算、控、存，三个“器”。进、出，两类“设备”。",
+      "blanks": [
+        {
+          "text": "运算器",
+          "cue": "哪个部件负责加法和逻辑运算？",
+          "wrong": [
+            "控制器",
+            "存储器"
+          ],
+          "tip": "运算器直接对数据做计算，控制器负责协调各部件。"
+        },
+        {
+          "text": "控制器",
+          "cue": "哪个部件发出控制信号，协调各部件工作？",
+          "wrong": [
+            "存储器",
+            "运算器"
+          ],
+          "tip": "控制器根据指令发出控制信号，让各部件配合。"
+        },
+        {
+          "text": "存储器",
+          "cue": "哪类部件负责保存程序和数据？",
+          "wrong": [
+            "运算器",
+            "控制器"
+          ],
+          "tip": "存储器用来存放程序和数据，内存就是其中一种。"
+        },
+        {
+          "text": "输入设备",
+          "cue": "按键盘把数字送进计算机，键盘属于哪类设备？",
+          "wrong": [
+            "输出设备",
+            "存储设备"
+          ],
+          "tip": "以计算机为参照，按键把信息送进来，属于输入。"
+        },
+        {
+          "text": "输出设备",
+          "cue": "把结果显示给人看，显示器在这里属于哪类设备？",
+          "wrong": [
+            "输入设备",
+            "存储设备"
+          ],
+          "tip": "结果从计算机送给使用者，这一步叫输出。"
+        }
+      ],
+      "refs": [
+        {
+          "title": "清华大学出版社 · 《计算机应用基础》第3版，第1.1.5节",
+          "url": "https://www.tup.tsinghua.edu.cn/upload/books/yz/085476-01.pdf#page=6"
+        }
+      ]
+    }
+  ]
+}

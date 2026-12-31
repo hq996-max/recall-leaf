@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#faf9f5">
+  <title>BeBayKa</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23135649'/%3E%3Cpath d='M8 13Q18 14 19 29Q9 29 8 13M32 7Q31 27 21 29Q19 14 32 7' fill='%23fff5d9'/%3E%3C/svg%3E">
+  <!-- STYLE -->
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap mast-in">
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 40 40" width="38" height="38" fill="none">
+          <path d="M3 11C14 12 19 17 19 33 8 30 4 23 3 11Z" fill="#80a98b"/>
+          <path d="M36 4C36 20 33 29 20 33 18 16 23 10 36 4Z" fill="#17574b"/>
+          <path d="M20 34C22 25 25 19 31 12M19 33C17 26 13 21 9 18" stroke="#faf9f5" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="13" cy="7" r="3" fill="#ce7443"/>
+        </svg>
+        <strong>BeBayKa</strong>
+      </div>
+      <span id="subject"></span>
+      <nav class="nav" aria-label="切换题目">
+        <button data-do="prev" title="上一题" aria-label="上一题"></button>
+        <button data-do="directory" aria-label="题目目录" aria-haspopup="dialog"></button>
+        <button data-do="next" title="下一题" aria-label="下一题"></button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div class="heading">
+        <div class="line"><span id="number"></span><h1 id="title" tabindex="-1"></h1></div>
+        <p id="question"></p>
+      </div>
+      <div id="switch" role="group" aria-label="学习方式"></div>
+    </div>
+    <section id="study" aria-labelledby="title"></section>
+    <footer>
+      <button class="subtle" data-do="sources" aria-haspopup="dialog"></button>
+      <small id="notice"></small>
+    </footer>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <header><h2 id="modalTitle"></h2><button data-do="close" aria-label="关闭" autofocus></button></header>
+    <div id="modalBody"></div>
+  </dialog>
+  <div class="sr" id="announce" role="status" aria-live="polite"></div>
+  <noscript>请使用允许 JavaScript 的浏览器打开本页。</noscript>
+  <script type="application/json" id="decks">/* DECKS */</script>
+  <!-- APP -->
+</body>
+</html>

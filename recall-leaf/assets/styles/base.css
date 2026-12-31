@@ -1,0 +1,22 @@
+:root {
+  color-scheme:light;
+  --page:#faf9f5; --ink:#202e2b; --sub:#53605c; --muted:#626d67; --rule:#d9dcd3;
+  --teal:#135749; --dark:#0c4439; --tint:#e4f0e7; --rust:#a44325; --warning:#fbece5;
+  --serif:Georgia,"Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong","SimSun",serif;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-family:var(--sans);background:var(--page);color:var(--ink);font-size:16px;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p,figure,blockquote,ul,ol {margin:0}
+body {padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+p,span,li,h1,h2,h3,strong,small,button,textarea,figcaption {overflow-wrap:anywhere}
+a {color:var(--teal);text-underline-offset:4px}
+button,textarea,select {color:inherit;font:inherit}
+button {display:inline-flex;justify-content:center;align-items:center;gap:8px;background:none;cursor:pointer;border:none;padding:0;border-radius:9px;min-height:44px;touch-action:manipulation;transition:background .15s, color .15s, border-color .15s}
+button:disabled {cursor:default;opacity:.35}
+button svg {flex:none}
+button:focus-visible,textarea:focus-visible,a:focus-visible,select:focus-visible {outline:3px solid #c58445;outline-offset:3px}
+h1:focus {outline:none}
+[hidden] {display:none!important}
+.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

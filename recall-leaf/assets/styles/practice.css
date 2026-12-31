@@ -1,0 +1,32 @@
+.work {border-top:1px solid var(--rule);padding-top:23px}
+.status {font-size:14px;color:var(--sub);min-height:34px}
+.status strong {color:var(--teal);font-weight:600}
+.status button {min-height:40px}
+.blanked {font:600 23px/2.65 var(--serif);padding:17px 0 25px;white-space:pre-wrap}
+.slot {font:600 18px/1.5 var(--sans);vertical-align:middle;background:#f0f0e9;min-width:4.4em;max-width:100%;min-height:45px;padding:5px 13px;border:1px solid #c9d3c9;border-radius:8px;color:#53655b}
+.slot small {font-size:15px;font-weight:500}
+.slot.filled {color:var(--teal);background:var(--tint)}
+.slot.active {border-color:var(--teal);outline:2px solid var(--teal);outline-offset:1px;background:white;color:var(--teal)}
+.slot.invalid,.invalid {background:var(--warning);color:var(--rust);border-color:#dfad9b}
+.pager {margin-top:12px;flex-wrap:wrap}
+.pager .dots {display:flex;gap:7px;flex-wrap:wrap}
+.dots span {width:21px;height:4px;background:#d2dcd1;border-radius:4px}
+.dots .done {background:var(--teal)}
+.dots .miss {background:#b25632}
+.cue {font:700 20px/1.6 var(--serif);margin:13px 0 15px}
+.choices {display:grid;gap:10px}
+.choice {display:flex;align-items:center;justify-content:flex-start;text-align:left;background:#fffefa;min-height:55px;padding:10px 15px;gap:13px;border:1px solid #cfd7ce;font-size:17px;line-height:1.5}
+.choice b {color:#526258;font-size:14px;font-weight:500;flex:none}
+.choice svg {margin-left:auto}
+.choice.selected,.choice.right-choice {border-color:#659782;color:var(--dark);background:#e0eee1}
+.choice.wrong-choice {border-color:#cd8f74;color:var(--rust);background:#fff0e7}
+.tip {margin-top:15px}
+.tip strong {color:var(--rust)}
+.right .action {margin-top:18px}
+.buttons {gap:12px;flex-wrap:wrap}
+.buttons .primary {flex:none}
+.result {font-size:15px;line-height:1.7;color:var(--teal);padding:14px 16px;border-radius:10px;background:#e8f2e6}
+.result.warn {color:#8b3e24;background:#f8ebe1}
+.corrective {font:600 19px/1.95 var(--serif);margin-top:14px;white-space:pre-wrap}
+.corrective mark {color:#8b361e;background:#ffdcc9;border-bottom:2px solid #b94a26;border-radius:2px}
+.corrective del {color:#923e28;text-decoration-color:#a33f20}
