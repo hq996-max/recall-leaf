@@ -42,15 +42,15 @@ BeBayKa只做三件事。每道题固定三个入口，不堆功能：
 
 **桌面端** · 图解模式
 
-![桌面端 · 图解模式](docs/desktop.jpg)
+![桌面端 · 图解模式](docs/desktop-overview.jpg)
 
 **手机端** · 三个模式（三张同尺寸竖图，从左到右：图解 → 选词填空 → 打字默写）
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="docs/explain.jpg" alt="手机端 · 图解模式" width="100%"></td>
-<td align="center" width="33%"><img src="docs/cloze.jpg" alt="手机端 · 选词填空" width="100%"></td>
-<td align="center" width="33%"><img src="docs/typing.jpg" alt="手机端 · 打字默写" width="100%"></td>
+<td align="center" width="33%"><img src="docs/mobile-explain.jpg" alt="手机端 · 图解模式" width="100%"></td>
+<td align="center" width="33%"><img src="docs/mobile-cloze.jpg" alt="手机端 · 选词填空" width="100%"></td>
+<td align="center" width="33%"><img src="docs/mobile-typing.jpg" alt="手机端 · 打字默写" width="100%"></td>
 </tr>
 <tr>
 <td align="center"><sub>图解：看图 + 记忆钩子</sub></td>
@@ -59,7 +59,7 @@ BeBayKa只做三件事。每道题固定三个入口，不堆功能：
 </tr>
 </table>
 
-<p align="center"><img src="docs/geo.jpg" alt="手机端 · 地理题演示" width="33%"></p>
+<p align="center"><img src="docs/mobile-geo.jpg" alt="手机端 · 地理题演示" width="33%"></p>
 
 > 演示本身就是完整的离线网页。断网、双击文件也能正常练。
 
