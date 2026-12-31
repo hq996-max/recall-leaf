@@ -59,8 +59,6 @@ BeBayKa只做三件事。每道题固定三个入口，不堆功能：
 </tr>
 </table>
 
-<p align="center"><img src="docs/mobile-geo.jpg" alt="手机端 · 地理题演示" width="33%"></p>
-
 > 演示本身就是完整的离线网页。断网、双击文件也能正常练。
 
 ## 快速开始
