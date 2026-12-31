@@ -40,11 +40,18 @@ BeBayKa只做三件事。每道题固定三个入口，不堆功能：
 | 地理 | 1 | 3 | 2 组 | 题干拟答 |
 | 计算机基础 | 1 | 5 | 3 组 | 保留给定原文 |
 
-![图解模式](docs/explain.jpg)
-
-![选词填空](docs/cloze.jpg)
-
-![打字默写](docs/typing.jpg)
+<table>
+<tr>
+<td align="center" width="33%"><img src="docs/explain.jpg" alt="图解模式" width="100%"></td>
+<td align="center" width="33%"><img src="docs/cloze.jpg" alt="选词填空" width="100%"></td>
+<td align="center" width="33%"><img src="docs/typing.jpg" alt="打字默写" width="100%"></td>
+</tr>
+<tr>
+<td align="center"><sub>图解：看图 + 记忆钩子</sub></td>
+<td align="center"><sub>选词填空：多空逐个攻破</sub></td>
+<td align="center"><sub>打字默写：漏写多写都标出来</sub></td>
+</tr>
+</table>
 
 ![地理题演示](docs/geo.jpg)
 
